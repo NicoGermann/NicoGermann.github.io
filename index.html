@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nico Germann Projects</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Selected engineering work of Nico Germann: hardware, software and measurement systems from air navigation, research and personal projects.">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#101418,#e8efe9);--mut:light-dark(#4b5751,#a7b5ad);--line:light-dark(#dde3df,#26332e);--g:#00463c;--g2:light-dark(#eef5f1,#132019);--lime:#e6f5c8;--coral:#ff6f59;--note:light-dark(#fff6cc,#3a3312);--noteink:light-dark(#3d3200,#f4e7a8);--card:light-dark(#ffffff,#16211c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.draft{background:var(--note);color:var(--noteink);font-size:14px;padding:10px max(5vw,16px)}
+.draft .wrap{display:flex;gap:6px 18px;flex-wrap:wrap}
+.top{background:var(--g);color:#fff;padding-bottom:0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+.head h1{font-size:clamp(40px,6vw,64px)}
+.head p{margin:0;color:var(--lime);font-size:17px;max-width:50ch}
+.head .role2{font-size:14px;opacity:.85;margin-top:2px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(24px,3vw,40px) 0 0;border-top:1px solid rgba(230,245,200,.3)}
+.figs div{padding:14px 16px 16px 0}
+.figs b{display:block;font:700 clamp(26px,3.4vw,40px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.figs span{color:var(--lime);font-size:14px}
+.hero{margin-top:clamp(20px,3vw,32px);border-radius:14px 14px 0 0;overflow:hidden;background:#eef5f1}
+.hero svg{display:block;width:100%;height:auto}
+.herocap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));list-style:none;margin:0;padding:2px 0 16px;font-size:13px;font-weight:600;color:#101418;text-align:center}
+.idx h2,.skills h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cards a{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cards a:hover,.cards a:focus-visible{border-color:var(--g);outline:none;box-shadow:0 0 0 2px var(--g)}
+.thumb{aspect-ratio:4/3;background:#f4f4f1;overflow:hidden}
+.thumb svg,.thumb img{width:100%;height:100%;object-fit:cover}
+.cards div.t{padding:12px 14px 14px}
+.cards h3{font-size:18px;margin-bottom:4px}
+.cards p{margin:0;font-size:14px;color:var(--mut)}
+.skills{background:var(--g2)}
+.ctx{border-bottom:1px solid var(--line)}
+.ctx h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+.ctx .lead{margin:0 0 26px;max-width:70ch;color:var(--mut);font-size:17px}
+.ctx .sk{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ctx .sk b{display:block;font:700 clamp(22px,2.6vw,30px)/1.15 "Inter Tight",sans-serif;color:var(--g);margin-bottom:6px}
+:root[data-theme=dark] .ctx .sk b{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ctx .sk b{color:var(--lime)}}
+.ctx .src{margin:22px 0 0;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.ctx .sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ctx .sk{grid-template-columns:minmax(0,1fr)}}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.bdf{margin:clamp(20px,3vw,32px) 0 0;background:#f7f8f6;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bdf .sc{overflow-x:auto}
+.bdf svg{display:block;width:100%;min-width:720px;height:auto}
+.bdf figcaption{font-size:13px;color:#4b5751;padding:8px 14px;background:#fff;border-top:1px solid #e3e6e1;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.bdf figcaption b{color:#101418;font-weight:600}
+.lg{display:inline-flex;align-items:center;gap:6px}.lg i{width:14px;height:10px;border-radius:2px;display:inline-block}
+.lg .k{background:#00463c}.lg .o{background:#fff;border:1.5px solid #00463c}.lg .x{background:#e3e6e1;border:1.5px dashed #8b968f}
+.bd .b{fill:#fff;stroke:#00463c;stroke-width:1.5}.bd .bk{fill:#00463c}.bd .bx{fill:#e3e6e1;stroke:#8b968f;stroke-width:1.2;stroke-dasharray:4 3}
+.bd .t{font:600 14px Inter,sans-serif;fill:#101418}.bd .s{font:400 11.5px Inter,sans-serif;fill:#4b5751}
+.bd .k .t{fill:#fff}.bd .k .s{fill:#cfe8c0}
+.bd .ln{fill:none;stroke:#3a4045;stroke-width:1.4}.bd .lt{font:500 10.5px Inter,sans-serif;fill:#00463c;paint-order:stroke;stroke:#f7f8f6;stroke-width:4px;stroke-linejoin:round}
+.bd .z{fill:none;stroke:#ff6f59;stroke-width:1.3;stroke-dasharray:6 4}.bd .zt{font:600 11px Inter,sans-serif;fill:#c2412d}
+.sk h3{font-size:18px;margin-bottom:6px}
+.sk p{margin:0;font-size:15px;color:var(--mut)}
+.sheet{border-top:1px solid var(--line)}
+.sheet.alt{background:var(--g2)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.pics{display:grid;gap:12px}
+.pics figure{margin:0;background:#f4f4f1;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.pics figure img{margin:0 auto;height:auto;cursor:zoom-in}
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible}dialog.lb::backdrop{background:rgba(16,20,24,.84)}dialog.lb img{max-width:96vw;max-height:94vh;border-radius:10px;cursor:zoom-out}
+.pics figure svg{width:100%;height:auto;aspect-ratio:4/3}
+.pics figcaption{font-size:13px;color:#4b5751;padding:8px 12px;background:#fff}
+.kind{font-size:14px;color:var(--mut);margin:0 0 8px}
+.sheet h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+.sheet p{margin:0 0 14px;max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px;padding:0;list-style:none}
+.tags li{font-size:13px;padding:4px 10px;border-radius:12px;background:color-mix(in srgb,var(--g) 13%,var(--bg))}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;width:36%;color:var(--mut)}
+.n{white-space:nowrap}
+.note{margin-top:18px;background:var(--note);color:var(--noteink);border-left:4px solid var(--coral);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14px}
+.note b{display:block;margin-bottom:4px}
+.note ul{margin:0;padding-left:18px}
+.foot{background:var(--g);color:var(--lime);font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+.foot h2{color:#fff;font-size:clamp(24px,3vw,32px);flex-basis:100%;margin-bottom:6px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cao dt.secdt{color:#c2412d!important}
+.cao dt.rtdt{color:#00879a!important}
+@media(max-width:720px){.head,.grid{grid-template-columns:minmax(0,1fr)}.grid>.pics{display:contents}.grid>.pics>figure{order:2}.grid>.pics>figure:first-child{order:0}.grid>.pics>table{order:3}.grid>div:not(.pics){order:1}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.herocap{display:none}}
+@media(max-width:600px){.sk{grid-template-columns:minmax(0,1fr)}th{width:44%}table{font-size:14px}}
+@media(max-width:420px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.thumb>*{transition:transform .5s ease}.cards a:hover .thumb>*{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 44px;margin-bottom:clamp(28px,4vw,48px)}
+.about p{margin:0;font-size:17px;max-width:60ch}
+.about h3{font-size:18px;margin:6px 0 12px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.stack li{font-size:13px;padding:5px 11px;border-radius:14px;background:var(--g);color:var(--lime)}
+.client{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:6px 14px 6px 12px;background:#fff;border:1px solid #dde3df;border-radius:20px;font-size:13px;color:#4b5751}
+.client img{height:16px;width:auto}
+.cao{margin:0 0 16px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px 16px}
+.cao dt{font-weight:600;color:var(--g);font-size:15px;padding-top:1px}
+:root[data-theme=dark] .cao dt{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cao dt{color:var(--lime)}}
+.cao dd{margin:0;max-width:62ch}
+.for{margin-top:8px!important;font-size:12px!important;font-weight:600;color:var(--g)!important}
+:root[data-theme=dark] .for{color:var(--lime)!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .for{color:var(--lime)!important}}
+.pics table{margin-top:4px}
+@media(max-width:720px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cao{grid-template-columns:minmax(0,1fr);gap:2px}.cao dd{margin-bottom:10px}}
+.kpi{margin:0 0 6px!important;font-size:13px!important;color:var(--mut)!important}
+.kpi b{font:700 22px/1 "Inter Tight",sans-serif;color:var(--g);margin-right:4px}
+.kpi.big{margin:0 0 18px!important;font-size:15px!important}
+.kpi.big b{font-size:clamp(32px,4vw,44px)}
+:root[data-theme=dark] .kpi b{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kpi b{color:var(--lime)}}
+.role{margin:10px 0 0!important;color:#fff!important;font:600 clamp(18px,2vw,22px)/1.2 "Inter Tight",sans-serif!important}
+.skills .stack{margin-bottom:clamp(24px,3vw,40px)}
+.grp{font-size:18px;font-weight:700;color:var(--ink);margin:30px 0 4px;letter-spacing:0}
+.grpd{margin:0 0 14px;font-size:15px;color:var(--mut);max-width:80ch}
+.chap{background:var(--g);color:#fff;padding-block:clamp(22px,3vw,40px)}
+.chap h2{font-size:clamp(26px,3.2vw,38px)}
+.chap p{margin:8px 0 0;color:var(--lime);font-size:17px;max-width:70ch}
+.chap .chapn{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+#cards .grp:first-child{margin-top:0}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="s-oge" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <rect x="22" y="60" width="140" height="170" rx="10" fill="#fff" stroke="#00463c" stroke-width="2"/>
+    <rect x="22" y="60" width="140" height="30" rx="10" fill="#00463c"/><rect x="22" y="80" width="140" height="10" fill="#00463c"/>
+    <text x="92" y="80" fill="#fff" font-family="Inter,sans-serif" font-size="14" font-weight="600" text-anchor="middle">Simulator</text>
+    <g fill="#00463c" opacity=".85"><rect x="40" y="108" width="40" height="40" rx="6"/><rect x="104" y="108" width="40" height="40" rx="6"/><rect x="40" y="166" width="40" height="40" rx="6"/><rect x="104" y="166" width="40" height="40" rx="6"/></g>
+    <g fill="#e6f5c8"><circle cx="60" cy="128" r="9"/><rect x="114" y="122" width="20" height="12" rx="2"/><path d="M50 196l10-18 10 18z"/><circle cx="124" cy="186" r="9" fill="none" stroke="#e6f5c8" stroke-width="3"/></g>
+    <rect x="238" y="60" width="140" height="170" rx="10" fill="#fff" stroke="#00463c" stroke-width="2"/>
+    <rect x="238" y="60" width="140" height="30" rx="10" fill="#00463c"/><rect x="238" y="80" width="140" height="10" fill="#00463c"/>
+    <text x="308" y="80" fill="#fff" font-family="Inter,sans-serif" font-size="14" font-weight="600" text-anchor="middle">Field Service App</text>
+    <g fill="#c9d8d0"><rect x="254" y="104" width="108" height="8" rx="2"/><rect x="254" y="120" width="80" height="8" rx="2"/></g>
+    <rect x="254" y="140" width="108" height="20" rx="4" fill="#e6f5c8" stroke="#00463c"/>
+    <rect x="254" y="168" width="108" height="20" rx="4" fill="#ffe3dd" stroke="#ff6f59"/>
+    <rect x="254" y="196" width="50" height="20" rx="10" fill="#00463c"/>
+    <path d="M162 145 H238" stroke="#101418" stroke-width="4" fill="none"/>
+    <circle cx="200" cy="145" r="6" fill="#ff6f59"/>
+    <text x="200" y="130" fill="#101418" font-family="Inter,sans-serif" font-size="13" text-anchor="middle">RS-232</text>
+    <text x="200" y="268" fill="#4b5751" font-family="Inter,sans-serif" font-size="13" text-anchor="middle">serial over TCP (RFC 2217)</text>
+  </symbol>
+  <symbol id="s-nav" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <rect x="24" y="28" width="352" height="220" rx="8" fill="#fff" stroke="#c9d8d0"/>
+    <rect x="24" y="28" width="352" height="34" rx="8" fill="#00463c"/><rect x="24" y="52" width="352" height="10" fill="#00463c"/>
+    <rect x="38" y="40" width="90" height="10" rx="2" fill="#fff" opacity=".9"/>
+    <g font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">
+      <rect x="38" y="76" width="78" height="26" rx="5" fill="#00463c"/><text x="77" y="93">Understand</text>
+      <rect x="122" y="76" width="78" height="26" rx="5" fill="#2f6f5e"/><text x="161" y="93">Configure</text>
+      <rect x="206" y="76" width="78" height="26" rx="5" fill="#5c8f7f"/><text x="245" y="93">Work</text>
+      <rect x="290" y="76" width="72" height="26" rx="5" fill="#ff6f59"/><text x="326" y="93">Learn</text>
+    </g>
+    <g fill="#dde3df"><rect x="38" y="116" width="324" height="1"/><rect x="38" y="138" width="324" height="1"/><rect x="38" y="160" width="324" height="1"/><rect x="38" y="182" width="324" height="1"/><rect x="38" y="204" width="324" height="1"/><rect x="150" y="110" width="1" height="110"/><rect x="250" y="110" width="1" height="110"/></g>
+    <g fill="#c9d8d0"><rect x="44" y="123" width="80" height="8" rx="2"/><rect x="44" y="145" width="64" height="8" rx="2"/><rect x="44" y="167" width="92" height="8" rx="2"/><rect x="44" y="189" width="70" height="8" rx="2"/></g>
+    <g fill="#00463c"><rect x="160" y="123" width="50" height="8" rx="2"/><rect x="160" y="145" width="70" height="8" rx="2"/><rect x="160" y="167" width="40" height="8" rx="2"/><rect x="160" y="189" width="60" height="8" rx="2"/></g>
+    <rect x="258" y="120" width="96" height="14" rx="3" fill="#e6f5c8" stroke="#00463c"/>
+    <rect x="258" y="142" width="96" height="14" rx="3" fill="#e6f5c8" stroke="#00463c"/>
+    <rect x="258" y="164" width="96" height="14" rx="3" fill="#ffe3dd" stroke="#ff6f59"/>
+    <rect x="258" y="186" width="96" height="14" rx="3" fill="#e6f5c8" stroke="#00463c"/>
+    <g font-family="Inter,sans-serif" font-size="11" fill="#4b5751"><rect x="24" y="226" width="352" height="22" fill="#f4f6f5"/><text x="36" y="241">Home</text><text x="80" y="241">Systems</text><text x="134" y="241">Glossary</text><text x="192" y="241">DME_…</text><text x="240" y="241">DME_…</text><text x="288" y="241">Quiz</text></g>
+  </symbol>
+  <symbol id="s-meq" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <g fill="none" stroke="#00463c" stroke-width="3"><path d="M200 70 A90 90 0 0 1 290 160"/><path d="M290 160 A90 90 0 0 1 200 250"/><path d="M200 250 A90 90 0 0 1 110 160"/><path d="M110 160 A90 90 0 0 1 200 70"/></g>
+    <g font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+      <rect x="146" y="50" width="108" height="36" rx="18" fill="#00463c"/><text x="200" y="73" fill="#fff">In use</text>
+      <rect x="236" y="142" width="128" height="36" rx="18" fill="#fff" stroke="#00463c" stroke-width="2"/><text x="300" y="165" fill="#00463c">Calibration</text>
+      <rect x="146" y="232" width="108" height="36" rx="18" fill="#fff" stroke="#00463c" stroke-width="2"/><text x="200" y="255" fill="#00463c">Certificate</text>
+      <rect x="36" y="142" width="128" height="36" rx="18" fill="#ff6f59"/><text x="100" y="165" fill="#fff">Defect, repair</text>
+    </g>
+    <g transform="translate(176,128)"><rect width="48" height="64" rx="5" fill="#fff" stroke="#101418" stroke-width="2"/><circle cx="24" cy="12" r="4" fill="none" stroke="#101418" stroke-width="2"/><rect x="9" y="26" width="30" height="5" fill="#101418"/><rect x="9" y="36" width="22" height="5" fill="#9aa7a0"/><rect x="9" y="46" width="26" height="5" fill="#9aa7a0"/></g>
+  </symbol>
+  <symbol id="s-rims" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <rect x="20" y="22" width="360" height="236" rx="10" fill="#fff" stroke="#c9d8d0"/>
+    <path d="M20 54 V32 a10 10 0 0 1 10 -10 H370 a10 10 0 0 1 10 10 V54Z" fill="#00463c"/>
+    <path d="M20.5 54 H130 V257.5 H30 a9.5 9.5 0 0 1 -9.5 -9.5Z" fill="#f1f5f3"/>
+    <rect x="32" y="70" width="12" height="12" rx="2" fill="#00463c" stroke="#00463c"/><rect x="52" y="73" width="54" height="6" rx="2" fill="#9aa7a0"/><rect x="32" y="94" width="12" height="12" rx="2" fill="#fff" stroke="#9aa7a0"/><rect x="52" y="97" width="42" height="6" rx="2" fill="#9aa7a0"/><rect x="32" y="118" width="12" height="12" rx="2" fill="#00463c" stroke="#00463c"/><rect x="52" y="121" width="58" height="6" rx="2" fill="#9aa7a0"/><rect x="32" y="142" width="12" height="12" rx="2" fill="#fff" stroke="#9aa7a0"/><rect x="52" y="145" width="46" height="6" rx="2" fill="#9aa7a0"/><rect x="32" y="166" width="12" height="12" rx="2" fill="#fff" stroke="#9aa7a0"/><rect x="52" y="169" width="50" height="6" rx="2" fill="#9aa7a0"/>
+    <rect x="32" y="222" width="86" height="22" rx="5" fill="#00463c"/><rect x="56" y="230" width="38" height="6" rx="2" fill="#e6f5c8"/>
+    <g stroke="#dde3df"><line x1="146" y1="100" x2="368" y2="100"/><line x1="146" y1="136" x2="368" y2="136"/><line x1="146" y1="172" x2="368" y2="172"/><line x1="146" y1="208" x2="368" y2="208"/><line x1="146" y1="240" x2="368" y2="240"/></g>
+    <polyline fill="none" stroke="#00463c" stroke-width="2.2" points="146,120 160,112 170,124 182,116 196,126 208,110 220,92 230,84 240,104 252,120 266,116 280,124 294,112 306,122 320,118 334,102 346,96 356,116 368,114"/>
+    <polyline fill="none" stroke="#ff6f59" stroke-width="2.2" points="146,206 166,202 186,204 206,200 226,202 246,199 266,202 286,200 306,201 326,198 346,201 368,200"/>
+    <g font-family="Inter,sans-serif"><text x="34" y="43" fill="#fff" font-size="13" font-weight="600">RIMS Data Extractor</text>
+    <text x="146" y="78" fill="#101418" font-size="12" font-weight="600">Temperature and humidity</text>
+    <text x="200" y="282" font-size="12" fill="#4b5751" text-anchor="middle">climate data per ground station, offline</text></g>
+  </symbol>
+  <symbol id="s-home" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <g fill="none" stroke="#5c8f7f" stroke-width="1.5"><path d="M200 134L60 58M200 134L46 136M200 134L60 214M200 134L340 58M200 134L354 136M200 134L340 214"/><path d="M200 104V66M200 164L142 206M200 164L250 206" stroke="#2f6f5e" stroke-dasharray="3 3"/></g>
+    <rect x="140" y="104" width="120" height="60" rx="10" fill="#00463c"/>
+    <g fill="#fff" stroke="#2f6f5e" stroke-width="1.5"><circle cx="60" cy="58" r="24"/><circle cx="46" cy="136" r="24"/><circle cx="60" cy="214" r="24"/><circle cx="340" cy="58" r="24"/><circle cx="354" cy="136" r="24"/><circle cx="340" cy="214" r="24"/></g>
+    <g fill="#e6f5c8" stroke="#2f6f5e" stroke-width="1.2"><rect x="115" y="44" width="170" height="22" rx="11"/><rect x="96" y="206" width="92" height="22" rx="11"/><rect x="196" y="206" width="108" height="22" rx="11"/></g>
+    <g font-family="Inter,sans-serif" text-anchor="middle">
+      <text x="200" y="131" fill="#fff" font-size="12.5" font-weight="600">Home Assistant</text><text x="200" y="148" fill="#e6f5c8" font-size="10">local hub</text>
+      <g fill="#00463c" font-size="16" font-weight="700"><text x="60" y="63.5">22</text><text x="46" y="141.5">21</text><text x="60" y="219.5">6</text><text x="340" y="63.5">5</text><text x="354" y="141.5">3</text><text x="340" y="219.5">5</text></g>
+      <g fill="#3a4045" font-size="10.5"><text x="60" y="96">Zigbee</text><text x="46" y="174">Hue bridge</text><text x="60" y="252">Matter · Thread</text><text x="340" y="96">Audio</text><text x="354" y="174">Screens</text><text x="340" y="252">Appliances</text></g>
+      <g fill="#00463c" font-size="10.5" font-weight="500"><text x="200" y="59">78 automations · 39 scripts</text><text x="142" y="221">self-monitoring</text><text x="250" y="221">dashboards as code</text></g>
+      <text x="200" y="282" font-size="12" fill="#4b5751">more than 60 devices on one self-hosted hub</text>
+    </g>
+  </symbol>
+  <symbol id="s-dash" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <rect x="20" y="22" width="360" height="236" rx="10" fill="#00463c"/>
+    <path d="M20 50 V32 a10 10 0 0 1 10 -10 H370 a10 10 0 0 1 10 10 V50Z" fill="#00382f"/>
+    <rect x="34" y="33" width="70" height="6" rx="1" fill="#e6f5c8"/><g fill="#2f6f5e"><rect x="286" y="33" width="34" height="6" rx="1"/><rect x="328" y="33" width="40" height="6" rx="1"/></g>
+    <rect x="32" y="60" width="78" height="44" rx="4" fill="#0a5448"/><rect x="32" y="60" width="3" height="44" fill="#e6f5c8"/><rect x="44" y="69" width="34" height="4" rx="1" fill="#8fbfae"/><rect x="44" y="85" width="48" height="10" rx="1" fill="#e6f5c8"/><rect x="116" y="60" width="78" height="44" rx="4" fill="#0a5448"/><rect x="116" y="60" width="3" height="44" fill="#e6f5c8"/><rect x="128" y="69" width="34" height="4" rx="1" fill="#8fbfae"/><rect x="128" y="85" width="48" height="10" rx="1" fill="#e6f5c8"/><rect x="200" y="60" width="78" height="44" rx="4" fill="#0a5448"/><rect x="200" y="60" width="3" height="44" fill="#e6f5c8"/><rect x="212" y="69" width="34" height="4" rx="1" fill="#8fbfae"/><rect x="212" y="85" width="48" height="10" rx="1" fill="#e6f5c8"/><rect x="284" y="60" width="78" height="44" rx="4" fill="#0a5448"/><rect x="284" y="60" width="3" height="44" fill="#e6f5c8"/><rect x="296" y="69" width="34" height="4" rx="1" fill="#8fbfae"/><rect x="296" y="85" width="48" height="10" rx="1" fill="#e6f5c8"/><rect x="32" y="204" width="78" height="42" rx="4" fill="#0a5448"/><rect x="32" y="204" width="3" height="42" fill="#e6f5c8"/><rect x="44" y="213" width="34" height="4" rx="1" fill="#8fbfae"/><rect x="44" y="227" width="48" height="10" rx="1" fill="#e6f5c8"/><rect x="116" y="204" width="78" height="42" rx="4" fill="#0a5448"/><rect x="116" y="204" width="3" height="42" fill="#e6f5c8"/><rect x="128" y="213" width="34" height="4" rx="1" fill="#8fbfae"/><rect x="128" y="227" width="48" height="10" rx="1" fill="#e6f5c8"/><rect x="200" y="204" width="78" height="42" rx="4" fill="#0a5448"/><rect x="200" y="204" width="3" height="42" fill="#e6f5c8"/><rect x="212" y="213" width="34" height="4" rx="1" fill="#8fbfae"/><rect x="212" y="227" width="48" height="10" rx="1" fill="#e6f5c8"/><rect x="284" y="204" width="78" height="42" rx="4" fill="#0a5448"/><rect x="284" y="204" width="3" height="42" fill="#e6f5c8"/><rect x="296" y="213" width="34" height="4" rx="1" fill="#8fbfae"/><rect x="296" y="227" width="48" height="10" rx="1" fill="#e6f5c8"/>
+    <rect x="32" y="112" width="162" height="84" rx="4" fill="#0a5448"/>
+    <polyline fill="none" stroke="#ff6f59" stroke-width="2.5" points="42,180 58,170 74,174 90,156 106,162 122,140 138,148 154,130 170,138 184,122"/>
+    <rect x="200" y="112" width="162" height="84" rx="4" fill="#0a5448"/><rect x="214" y="170" width="15" height="18" fill="#e6f5c8"/><rect x="237" y="154" width="15" height="34" fill="#e6f5c8"/><rect x="260" y="162" width="15" height="26" fill="#e6f5c8"/><rect x="283" y="138" width="15" height="50" fill="#e6f5c8"/><rect x="306" y="148" width="15" height="40" fill="#e6f5c8"/><rect x="329" y="128" width="15" height="60" fill="#e6f5c8"/>
+    <text x="200" y="282" font-family="Inter,sans-serif" font-size="12" fill="#4b5751" text-anchor="middle">three dashboards generated from one codebase</text>
+  </symbol>
+  <symbol id="s-pcfh" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <g font-family="Inter,sans-serif" font-size="12" fill="#101418">
+    <defs><g id="tube"><rect x="0" y="0" width="44" height="150" rx="22" fill="#fff" stroke="#00463c" stroke-width="2"/><circle cx="22" cy="62" r="11" fill="#c9d8d0" stroke="#00463c"/><rect x="12" y="76" width="20" height="10" fill="#ff6f59"/><rect x="10" y="90" width="24" height="18" rx="2" fill="#5c8f7f"/><path d="M22 140 v-18" stroke="#00463c" stroke-width="2"/><path d="M16 128 l6 -8 l6 8" fill="none" stroke="#00463c" stroke-width="2"/></g></defs>
+    <use href="#tube" x="24" y="40"/><use href="#tube" x="80" y="40"/>
+    <text x="74" y="212" text-anchor="middle">2 sensor units</text>
+    <text x="74" y="228" text-anchor="middle" fill="#4b5751" font-size="11">mirror · Peltier · optics</text>
+    <path d="M148 115 H170" stroke="#101418" stroke-width="3"/>
+    <rect x="170" y="40" width="110" height="150" rx="10" fill="#00463c"/>
+    <text x="225" y="62" fill="#fff" font-weight="600" text-anchor="middle">Control unit</text>
+    <g fill="#e6f5c8"><rect x="182" y="74" width="86" height="22" rx="4"/><rect x="182" y="102" width="86" height="22" rx="4"/><rect x="182" y="130" width="86" height="22" rx="4"/><rect x="182" y="158" width="86" height="22" rx="4"/></g>
+    <g font-size="11" text-anchor="middle" fill="#00463c"><text x="225" y="89">Temperatures</text><text x="225" y="117">Reflectance</text><text x="225" y="145">Peltier drive</text><text x="225" y="173">Frost control</text></g>
+    <path d="M280 90 H312" stroke="#101418" stroke-width="3"/>
+    <text x="296" y="83" text-anchor="middle" font-size="8.5">XDATA</text>
+    <rect x="312" y="62" width="78" height="56" rx="8" fill="#fff" stroke="#00463c" stroke-width="2"/>
+    <text x="351" y="94" text-anchor="middle">Radiosonde</text>
+    <path d="M351 62 V40 M341 34 q10 -10 20 0 M335 28 q16 -16 32 0" fill="none" stroke="#ff6f59" stroke-width="2"/>
+    <text x="351" y="140" text-anchor="middle" font-size="11" fill="#4b5751">downlink to</text>
+    <text x="351" y="154" text-anchor="middle" font-size="11" fill="#4b5751">ground station</text>
+    <rect x="170" y="214" width="110" height="46" rx="8" fill="#fff" stroke="#00463c" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="225" y="234" text-anchor="middle">Flight camera</text>
+    <text x="225" y="250" text-anchor="middle" font-size="11" fill="#4b5751">Raspberry Pi</text>
+    <path d="M124 170 H150 V237 H170" fill="none" stroke="#101418" stroke-width="2" stroke-dasharray="4 4"/>
+    </g>
+  </symbol>
+  <symbol id="s-hifo" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <rect x="150" y="105" width="100" height="70" rx="8" fill="#00463c"/><text x="200" y="146" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">LabVIEW</text>
+    <rect x="40" y="50" width="70" height="44" rx="6" fill="#3a4045"/><circle cx="110" cy="72" r="12" fill="#9aa7a0"/><text x="75" y="112" font-family="Inter,sans-serif" font-size="11" fill="#101418" text-anchor="middle">high-speed camera</text>
+    <path d="M300 60 v70 M285 130 h30 M292 60 h16 v20 h-16z" stroke="#101418" stroke-width="5" fill="none"/><text x="300" y="152" font-family="Inter,sans-serif" font-size="11" fill="#101418" text-anchor="middle">microscope</text>
+    <rect x="160" y="215" width="80" height="40" rx="6" fill="#e3e6e1" stroke="#8b968f"/><text x="200" y="270" font-family="Inter,sans-serif" font-size="11" fill="#101418" text-anchor="middle">behavioural setup</text>
+    <g stroke="#ff6f59" stroke-width="2" fill="none"><path d="M150 130 H118 V94"/><path d="M250 130 H285"/><path d="M200 175 V215"/></g>
+    <path d="M40 200 h12 v-16 h12 v16 h12 v-16 h12 v16 h12" stroke="#2f6f5e" stroke-width="2.5" fill="none"/><text x="70" y="222" font-family="Inter,sans-serif" font-size="11" fill="#101418" text-anchor="middle">trigger timing</text>
+  </symbol>
+  <symbol id="s-sbox" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <g font-family="Inter,sans-serif" font-size="12" text-anchor="middle">
+    <rect x="40" y="60" width="150" height="180" rx="12" fill="#00463c"/>
+    <text x="115" y="86" fill="#fff" font-weight="600">Support box</text>
+    <rect x="70" y="104" width="90" height="46" rx="4" fill="#101418"/><text x="115" y="132" fill="#e6f5c8" font-size="11">ATmega32u4</text>
+    <rect x="62" y="166" width="106" height="24" rx="4" fill="#e6f5c8"/><text x="115" y="182" fill="#00463c" font-size="11">12 V and 5 V supply</text>
+    <rect x="62" y="198" width="106" height="24" rx="4" fill="#e6f5c8"/><text x="115" y="214" fill="#00463c" font-size="11">USB serial</text>
+    <defs><g id="fan"><circle r="24" fill="#fff" stroke="#101418" stroke-width="2"/><path d="M0 0 C8 -18 18 -10 4 0 C18 8 8 18 0 2 C-8 18 -18 8 -4 0 C-18 -8 -8 -18 0 0Z" fill="#5c8f7f"/><circle r="4" fill="#101418"/></g></defs>
+    <use href="#fan" x="270" y="80"/><use href="#fan" x="340" y="80"/><use href="#fan" x="270" y="160"/><use href="#fan" x="340" y="160"/>
+    <path d="M190 120 H230 V80 H246 M230 120 V160 H246 M230 120 H300 V80 H316 M300 120 V160 H316" fill="none" stroke="#ff6f59" stroke-width="2"/>
+    <text x="305" y="222" fill="#101418">PWM out, tachometer in</text>
+    <text x="305" y="240" fill="#4b5751" font-size="11">0 to 100 % per fan</text>
+    </g>
+  </symbol>
+  <symbol id="s-wind" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <path d="M0 230 H400 V300 H0Z" fill="#d5ded9"/>
+    <path d="M0 236 H400" stroke="#4b5751" stroke-width="4"/>
+    <rect x="40" y="150" width="300" height="74" rx="14" fill="#ff6f59"/>
+    <rect x="40" y="198" width="300" height="10" fill="#fff"/>
+    <g fill="#fff"><rect x="62" y="164" width="40" height="26" rx="4"/><rect x="114" y="164" width="40" height="26" rx="4"/><rect x="166" y="164" width="40" height="26" rx="4"/><rect x="218" y="164" width="40" height="26" rx="4"/><rect x="270" y="164" width="40" height="26" rx="4"/></g>
+    <g fill="#101418"><circle cx="90" cy="228" r="9"/><circle cx="120" cy="228" r="9"/><circle cx="260" cy="228" r="9"/><circle cx="290" cy="228" r="9"/></g>
+    <rect x="196" y="128" width="40" height="22" rx="3" fill="#101418"/>
+    <path d="M216 128 V96" stroke="#101418" stroke-width="4"/>
+    <g fill="#fff" stroke="#101418" stroke-width="2"><circle cx="216" cy="90" r="9"/><path d="M200 78 h32" /></g>
+    <g fill="none" stroke="#c9d8d0" stroke-width="4" stroke-linecap="round"><path d="M40 70 h90 q20 0 20 -14"/><path d="M60 100 h110"/><path d="M290 64 h70"/></g>
+    <g fill="none" stroke="#00463c" stroke-width="3"><path d="M250 110 q14 -14 28 0"/><path d="M244 100 q20 -22 40 0"/></g>
+    <circle cx="330" cy="114" r="7" fill="#ff6f59"/><text x="342" y="118" font-family="Inter,sans-serif" font-size="12" fill="#101418">GPS</text>
+  </symbol>
+  <symbol id="s-cent" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <g font-family="Inter,sans-serif" font-size="12" text-anchor="middle">
+    <circle cx="200" cy="150" r="118" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-dasharray="6 6"/>
+    <rect x="70" y="140" width="260" height="20" rx="6" fill="#5c8f7f"/>
+    <circle cx="200" cy="150" r="22" fill="#00463c"/><circle cx="200" cy="150" r="7" fill="#e6f5c8"/>
+    <rect x="300" y="112" width="60" height="76" rx="6" fill="#fff" stroke="#00463c" stroke-width="2"/>
+    <g fill="#ff6f59"><rect x="310" y="120" width="8" height="26"/><rect x="322" y="120" width="8" height="26"/><rect x="334" y="120" width="8" height="26"/><rect x="346" y="120" width="8" height="26"/></g>
+    <rect x="308" y="160" width="44" height="20" rx="2" fill="#2f6f5e" opacity=".8"/>
+    <rect x="40" y="128" width="44" height="44" rx="6" fill="#fff" stroke="#00463c" stroke-width="2"/><text x="62" y="155" font-size="11" fill="#00463c">DAQ</text>
+    <path d="M360 150 a8 8 0 0 1 0 0" />
+    <path d="M226 132 a40 40 0 0 1 24 -40" fill="none" stroke="#101418" stroke-width="2"/><path d="M246 86 l6 8 l-10 2z" fill="#101418"/>
+    <text x="330" y="208" fill="#101418">4 actuators</text>
+    <text x="62" y="192" fill="#101418">strain, PT100</text>
+    <text x="200" y="196" fill="#101418">angle encoder</text>
+    <text x="200" y="40" fill="#4b5751">geotechnical centrifuge (schematic)</text>
+    </g>
+  </symbol>
+  <symbol id="s-dam" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <path d="M0 170 L120 70 L220 150 L320 60 L400 120 V300 H0Z" fill="#dbe3df"/>
+    <path d="M0 210 H180 L260 120 H300 L330 300 H0Z" fill="#9aa7a0"/>
+    <path d="M0 210 H180 L200 188 H0Z" fill="#5c8f7f"/>
+    <path d="M180 210 L260 120" stroke="#101418" stroke-width="6"/>
+    <g fill="#ff6f59"><circle cx="196" cy="192" r="5"/><circle cx="212" cy="174" r="5"/><circle cx="228" cy="156" r="5"/><circle cx="244" cy="138" r="5"/></g>
+    <path d="M244 138 Q290 150 322 112" fill="none" stroke="#101418" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="312" y="100" width="40" height="34" rx="4" fill="#fff" stroke="#00463c" stroke-width="2"/>
+    <rect x="300" y="70" width="40" height="24" fill="#101418" transform="rotate(-15 320 82)"/>
+    <path d="M352 100 V76 M344 70 q8 -8 16 0 M340 64 q12 -12 24 0" fill="none" stroke="#00463c" stroke-width="2"/>
+    <g font-family="Inter,sans-serif" font-size="12" fill="#101418"><text x="20" y="240">reservoir</text><text x="150" y="262">asphalt core, 4 × PT100</text><text x="270" y="160">logger, solar, cellular</text></g>
+  </symbol>
+  <symbol id="s-drill" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <path d="M0 60 H400 V300 H0Z" fill="#d5ded9"/>
+    <path d="M0 60 H400" stroke="#9aa7a0" stroke-width="3"/>
+    <rect x="180" y="30" width="40" height="230" rx="8" fill="#5c8f7f"/>
+    <path d="M180 260 L200 290 L220 260Z" fill="#00463c"/>
+    <g stroke="#101418" stroke-width="5" stroke-linecap="round"><path d="M180 150 L140 130"/><path d="M220 150 L260 130"/><path d="M180 200 L140 180"/><path d="M220 200 L260 180"/></g>
+    <g fill="#ff6f59"><rect x="186" y="140" width="10" height="10"/><rect x="204" y="140" width="10" height="10"/><rect x="186" y="190" width="10" height="10"/><rect x="204" y="190" width="10" height="10"/></g>
+    <g font-family="Inter,sans-serif" font-size="12" fill="#101418"><text x="270" y="134">extendable anchors</text><text x="270" y="200">Hall sensors (travel)</text><text x="20" y="100">pressure chamber test rig</text></g>
+  </symbol>
+  <symbol id="s-conc" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <rect x="30" y="80" width="150" height="130" rx="12" fill="#101418"/>
+    <rect x="44" y="94" width="122" height="60" rx="4" fill="#00463c"/>
+    <text x="105" y="129" font-family="Inter,sans-serif" font-size="12" fill="#e6f5c8" text-anchor="middle">CR1000 logger</text>
+    <g fill="#ff6f59"><rect x="48" y="170" width="10" height="20"/><rect x="64" y="170" width="10" height="20"/><rect x="80" y="170" width="10" height="20"/><rect x="96" y="170" width="10" height="20"/><rect x="112" y="170" width="10" height="20"/><rect x="128" y="170" width="10" height="20"/><rect x="144" y="170" width="10" height="20"/></g>
+    <rect x="240" y="120" width="130" height="110" fill="#c9d8d0"/>
+    <g fill="none" stroke="#ff6f59" stroke-width="2"><path d="M180 180 C210 180 220 150 260 150"/><path d="M180 186 C215 186 225 180 290 180"/><path d="M180 192 C220 192 230 205 320 205"/></g>
+    <g fill="#101418"><circle cx="260" cy="150" r="4"/><circle cx="290" cy="180" r="4"/><circle cx="320" cy="205" r="4"/></g>
+    <g font-family="Inter,sans-serif" font-size="12" fill="#101418" text-anchor="middle"><text x="105" y="240">rugged case</text><text x="305" y="252">curing concrete</text></g>
+  </symbol>
+  <symbol id="s-flow" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <rect x="40" y="90" width="140" height="100" rx="6" fill="#2f6f5e"/>
+    <rect x="56" y="104" width="60" height="30" rx="2" fill="#101418"/>
+    <g fill="#e6f5c8"><rect x="56" y="150" width="108" height="8"/><rect x="56" y="166" width="80" height="8"/></g>
+    <circle cx="110" cy="240" r="18" fill="#fff" stroke="#101418" stroke-width="3"/><path d="M110 240 L120 228" stroke="#101418" stroke-width="3"/>
+    <path d="M110 222 V190" stroke="#101418" stroke-width="2"/>
+    <rect x="250" y="100" width="90" height="90" rx="8" fill="#3a4045"/><circle cx="295" cy="145" r="22" fill="#9aa7a0"/><circle cx="295" cy="145" r="6" fill="#101418"/>
+    <path d="M180 140 H250" stroke="#ff6f59" stroke-width="3"/>
+    <g font-family="Inter,sans-serif" font-size="12" fill="#101418" text-anchor="middle"><text x="110" y="80">Arduino + driver</text><text x="295" y="214">NEMA 23 stepper</text><text x="160" y="272">speed set by potentiometer</text></g>
+  </symbol>
+  <symbol id="s-hall" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <circle cx="90" cy="150" r="48" fill="#3a4045"/><circle cx="90" cy="150" r="20" fill="#9aa7a0"/>
+    <rect x="70" y="92" width="40" height="10" fill="#ff6f59"/><text x="90" y="86" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" fill="#101418">magnet</text>
+    <rect x="150" y="128" width="24" height="44" rx="3" fill="#101418"/>
+    <path d="M138 150 H150 M174 150 H210" stroke="#101418" stroke-width="2"/>
+    <path d="M210 115 L270 150 L210 185 Z" fill="#2f6f5e"/>
+    <path d="M270 150 H300" stroke="#101418" stroke-width="2"/>
+    <path d="M300 170 h12 v-40 h12 v40 h12 v-40 h12 v40 h12" fill="none" stroke="#ff6f59" stroke-width="3"/>
+    <g font-family="Inter,sans-serif" font-size="12" fill="#101418" text-anchor="middle"><text x="90" y="230">DC motor rotor</text><text x="162" y="195">Hall</text><text x="240" y="210">amplifier</text><text x="336" y="200">phase signal</text></g>
+  </symbol>
+  <symbol id="s-flex" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <rect x="30" y="80" width="150" height="140" rx="6" fill="#3a4045"/>
+    <g fill="#e6f5c8"><circle cx="55" cy="105" r="7"/><circle cx="80" cy="105" r="7"/><circle cx="105" cy="105" r="7"/><circle cx="130" cy="105" r="7"/><circle cx="155" cy="105" r="7"/><circle cx="55" cy="130" r="7"/><circle cx="80" cy="130" r="7"/><circle cx="105" cy="130" r="7"/><circle cx="130" cy="130" r="7"/><circle cx="155" cy="130" r="7"/><circle cx="55" cy="155" r="7"/><circle cx="80" cy="155" r="7"/><circle cx="105" cy="155" r="7"/><circle cx="130" cy="155" r="7"/><circle cx="155" cy="155" r="7"/><circle cx="55" cy="180" r="7"/><circle cx="80" cy="180" r="7"/><circle cx="105" cy="180" r="7"/><circle cx="130" cy="180" r="7"/><circle cx="155" cy="180" r="7"/></g>
+    <rect x="220" y="110" width="140" height="80" rx="6" fill="#2f6f5e"/>
+    <path d="M240 190 v40 h100 v-40" fill="none" stroke="#ff6f59" stroke-width="10" opacity=".85"/>
+    <path d="M180 150 H220" stroke="#101418" stroke-width="3"/>
+    <g font-family="Inter,sans-serif" font-size="12" fill="#101418" text-anchor="middle"><text x="105" y="70">LED status matrix</text><text x="290" y="100">adapter PCB</text><text x="290" y="255">flex print under test</text></g>
+  </symbol>
+  <symbol id="s-robot" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <path d="M14 237 H206" stroke="#c9d8d0" stroke-width="2"/>
+    <g fill="none" stroke="#ff6f59" stroke-width="2.5" stroke-linecap="round"><path d="M148 80 a20 20 0 0 1 0 24"/><path d="M160 70 a34 34 0 0 1 0 44"/><path d="M172 60 a48 48 0 0 1 0 64"/></g>
+    <rect x="92" y="84" width="44" height="16" rx="6" fill="#101418"/><rect x="108" y="100" width="12" height="10" fill="#3a4045"/>
+    <rect x="58" y="110" width="112" height="34" rx="8" fill="#fff" stroke="#00463c" stroke-width="2"/>
+    <circle cx="154" cy="127" r="7" fill="#101418"/><circle cx="154" cy="127" r="3" fill="#9aa7a0"/>
+    <g fill="#c9d8d0"><rect x="70" y="121" width="46" height="5" rx="2"/><rect x="70" y="131" width="30" height="5" rx="2"/></g>
+    <rect x="50" y="148" width="128" height="34" rx="8" fill="#00463c"/>
+    <rect x="122" y="154" width="48" height="22" rx="5" fill="#101418"/><circle cx="137" cy="165" r="4.5" fill="#e6f5c8"/><circle cx="155" cy="165" r="4.5" fill="#e6f5c8"/>
+    <g fill="#e6f5c8" opacity=".55"><rect x="62" y="158" width="40" height="5" rx="2"/><rect x="62" y="168" width="26" height="5" rx="2"/></g>
+    <rect x="44" y="186" width="140" height="30" rx="8" fill="#5c8f7f"/>
+    <circle cx="80" cy="216" r="20" fill="#101418"/><circle cx="80" cy="216" r="7" fill="#9aa7a0"/>
+    <circle cx="160" cy="228" r="8" fill="#3a4045"/>
+    <g font-family="Inter,sans-serif" text-anchor="middle">
+      <text x="110" y="264" font-size="12" fill="#4b5751">compact indoor rover</text>
+      <rect x="228" y="52" width="150" height="40" rx="8" fill="#ff6f59"/><text x="303" y="69" font-size="13" font-weight="600" fill="#fff">Modes</text><text x="303" y="84" font-size="10.5" fill="#fff">one package each</text>
+      <rect x="228" y="98" width="150" height="40" rx="8" fill="#2f6f5e"/><text x="303" y="115" font-size="13" font-weight="600" fill="#fff">Skills</text><text x="303" y="130" font-size="10.5" fill="#e6f5c8">follow · find · scan</text>
+      <rect x="228" y="144" width="150" height="40" rx="8" fill="#00463c"/><text x="303" y="161" font-size="13" font-weight="600" fill="#fff">Base</text><text x="303" y="176" font-size="10.5" fill="#e6f5c8">map · navigate · safety</text>
+      <rect x="228" y="190" width="150" height="40" rx="8" fill="#fff" stroke="#00463c" stroke-width="2"/><text x="303" y="207" font-size="13" font-weight="600" fill="#00463c">Hardware</text><text x="303" y="222" font-size="10.5" fill="#4b5751">Jetson · ESP32 · lidar</text>
+      <text x="303" y="264" font-size="12" fill="#4b5751">four layers</text>
+    </g>
+  </symbol>
+  <symbol id="s-lab" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <rect x="24" y="36" width="236" height="228" rx="10" fill="#fff" stroke="#c9d8d0"/>
+    <rect x="24" y="36" width="236" height="30" rx="10" fill="#00463c"/><rect x="24" y="56" width="236" height="10" fill="#00463c"/>
+    <text x="38" y="56" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#fff">Lab knowledge base</text>
+    <g fill="#dde3df"><rect x="38" y="112" width="208" height="1"/><rect x="38" y="152" width="208" height="1"/><rect x="38" y="192" width="208" height="1"/><rect x="38" y="232" width="208" height="1"/></g>
+    <g fill="#9aa7a0"><rect x="38" y="84" width="60" height="8" rx="2"/><rect x="38" y="124" width="48" height="8" rx="2"/><rect x="38" y="164" width="66" height="8" rx="2"/><rect x="38" y="204" width="52" height="8" rx="2"/></g>
+    <g fill="#dde3df"><rect x="38" y="97" width="38" height="6" rx="2"/><rect x="38" y="137" width="44" height="6" rx="2"/><rect x="38" y="177" width="34" height="6" rx="2"/><rect x="38" y="217" width="40" height="6" rx="2"/></g>
+    <g fill="#00463c"><rect x="124" y="86" width="26" height="14" rx="7"/><rect x="156" y="86" width="26" height="14" rx="7"/><rect x="188" y="86" width="26" height="14" rx="7"/><rect x="220" y="86" width="26" height="14" rx="7"/><rect x="124" y="126" width="26" height="14" rx="7"/><rect x="156" y="126" width="26" height="14" rx="7"/><rect x="188" y="126" width="26" height="14" rx="7"/><rect x="124" y="166" width="26" height="14" rx="7"/><rect x="156" y="166" width="26" height="14" rx="7"/><rect x="124" y="206" width="26" height="14" rx="7"/></g>
+    <g fill="#e6f5c8" stroke="#00463c"><rect x="220" y="126" width="26" height="14" rx="7"/><rect x="188" y="166" width="26" height="14" rx="7"/><rect x="156" y="206" width="26" height="14" rx="7"/></g>
+    <g fill="#eef0ee"><rect x="220" y="166" width="26" height="14" rx="7"/><rect x="188" y="206" width="26" height="14" rx="7"/><rect x="220" y="206" width="26" height="14" rx="7"/></g>
+    <rect x="284" y="44" width="92" height="84" rx="8" fill="#fff" stroke="#00463c" stroke-width="2"/>
+    <rect x="284" y="44" width="92" height="22" rx="8" fill="#ff6f59"/><rect x="284" y="58" width="92" height="8" fill="#ff6f59"/>
+    <g fill="#c9d8d0"><rect x="296" y="76" width="14" height="12" rx="2"/><rect x="316" y="76" width="14" height="12" rx="2"/><rect x="356" y="76" width="14" height="12" rx="2"/><rect x="296" y="96" width="14" height="12" rx="2"/><rect x="336" y="96" width="14" height="12" rx="2"/><rect x="356" y="96" width="14" height="12" rx="2"/></g>
+    <g fill="#00463c"><rect x="336" y="76" width="14" height="12" rx="2"/><rect x="316" y="96" width="14" height="12" rx="2"/></g>
+    <text x="330" y="146" font-family="Inter,sans-serif" font-size="11.5" fill="#101418" text-anchor="middle">maintenance intervals</text>
+    <circle cx="330" cy="208" r="34" fill="#fff" stroke="#00463c" stroke-width="2"/>
+    <g stroke="#9aa7a0" stroke-width="2"><path d="M306 208 h7"/><path d="M347 208 h7"/><path d="M330 184 v7"/><path d="M313 191 l5 5"/><path d="M347 191 l-5 5"/></g>
+    <path d="M330 208 L346 192" stroke="#ff6f59" stroke-width="3" stroke-linecap="round"/><circle cx="330" cy="208" r="4" fill="#101418"/>
+    <text x="330" y="262" font-family="Inter,sans-serif" font-size="11.5" fill="#101418" text-anchor="middle">calibrated sensors</text>
+  </symbol>
+  <symbol id="s-vtb" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <g transform="translate(0,22)">
+    <text x="137" y="58" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#00463c" text-anchor="middle">Video test box</text>
+    <rect x="30" y="70" width="214" height="156" rx="10" fill="#fff" stroke="#00463c" stroke-width="2"/>
+    <rect x="48" y="100" width="60" height="80" fill="#fff" stroke="#101418" stroke-width="1.5"/>
+    <g fill="#101418"><rect x="48" y="100" width="20" height="20"/><rect x="88" y="100" width="20" height="20"/><rect x="68" y="120" width="20" height="20"/><rect x="48" y="140" width="20" height="20"/><rect x="88" y="140" width="20" height="20"/><rect x="68" y="160" width="20" height="20"/></g>
+    <text x="78" y="198" font-family="Inter,sans-serif" font-size="11" fill="#4b5751" text-anchor="middle">test chart</text>
+    <g stroke="#ff6f59" stroke-width="1.5" stroke-dasharray="4 3" fill="none"><path d="M140 140 L110 102"/><path d="M140 140 L110 178"/></g>
+    <rect x="154" y="122" width="56" height="36" rx="4" fill="#101418"/><rect x="140" y="131" width="14" height="18" rx="2" fill="#3a4045"/>
+    <text x="182" y="144" font-family="Inter,sans-serif" font-size="10.5" fill="#e6f5c8" text-anchor="middle">camera</text>
+    <circle cx="128" cy="90" r="7" fill="#ffd23f" stroke="#2f6f5e"/><g stroke="#2f6f5e" stroke-width="1.5"><path d="M116 98 l-6 6"/><path d="M128 101 v8"/><path d="M118 88 h-8"/></g>
+    <rect x="154" y="176" width="76" height="32" rx="3" fill="#5c8f7f"/><g fill="#101418"><rect x="164" y="184" width="20" height="14"/><rect x="194" y="186" width="10" height="10"/><rect x="210" y="186" width="10" height="10"/></g>
+    <path d="M210 140 H258 V136 H290" fill="none" stroke="#101418" stroke-width="4"/>
+    <rect x="290" y="92" width="92" height="76" rx="6" fill="#101418"/><rect x="297" y="99" width="78" height="54" fill="#fff"/>
+    <g fill="#101418"><rect x="316" y="106" width="13" height="13"/><rect x="342" y="106" width="13" height="13"/><rect x="329" y="119" width="13" height="13"/><rect x="316" y="132" width="13" height="13"/><rect x="342" y="132" width="13" height="13"/></g>
+    <rect x="326" y="168" width="20" height="12" fill="#3a4045"/><rect x="310" y="180" width="52" height="6" rx="2" fill="#3a4045"/>
+    <text x="336" y="206" font-family="Inter,sans-serif" font-size="11" fill="#101418" text-anchor="middle">monitor under test</text>
+      </g>
+  </symbol>
+  <symbol id="s-app" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <rect x="20" y="22" width="360" height="236" rx="10" fill="#fff" stroke="#c9d8d0"/>
+    <path d="M20 54 V32 a10 10 0 0 1 10 -10 H370 a10 10 0 0 1 10 10 V54Z" fill="#00463c"/>
+    <path d="M20.5 54 H62 V257.5 H30 a9.5 9.5 0 0 1 -9.5 -9.5Z" fill="#f1f5f3"/>
+    <rect x="31" y="66" width="20" height="20" rx="5" fill="#c9d8d0"/><rect x="31" y="96" width="20" height="20" rx="5" fill="#c9d8d0"/><rect x="31" y="126" width="20" height="20" rx="5" fill="#00463c"/><rect x="31" y="156" width="20" height="20" rx="5" fill="#c9d8d0"/><rect x="31" y="186" width="20" height="20" rx="5" fill="#c9d8d0"/>
+    <g font-family="Inter,sans-serif">
+    <text x="34" y="43" fill="#fff" font-size="13" font-weight="600">MET Sensor Service</text>
+    <rect x="296" y="31" width="72" height="15" rx="7.5" fill="#e6f5c8"/><circle cx="306" cy="38.5" r="3" fill="#00463c"/><text x="313" y="42" font-size="9.5" fill="#00463c">connected</text>
+    <text x="76" y="76" font-size="13" font-weight="600" fill="#101418">Guided calibration</text>
+    <rect x="204" y="64" width="58" height="16" rx="8" fill="#e6f5c8"/><text x="233" y="75.5" font-size="9" text-anchor="middle" fill="#00463c">step 4 of 8</text>
+    <path d="M84 98 H252" stroke="#c9d8d0" stroke-width="2"/><path d="M84 98 H156" stroke="#00463c" stroke-width="2"/>
+    <circle cx="84" cy="98" r="7" fill="#00463c"/><path d="M81 98 l2.2 2.4 l4 -4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="108" cy="98" r="7" fill="#00463c"/><path d="M105 98 l2.2 2.4 l4 -4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="132" cy="98" r="7" fill="#00463c"/><path d="M129 98 l2.2 2.4 l4 -4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="156" cy="98" r="7" fill="#fff" stroke="#ff6f59" stroke-width="2.5"/><circle cx="156" cy="98" r="2.5" fill="#ff6f59"/><circle cx="180" cy="98" r="6" fill="#fff" stroke="#c9d8d0" stroke-width="1.5"/><circle cx="204" cy="98" r="6" fill="#fff" stroke="#c9d8d0" stroke-width="1.5"/><circle cx="228" cy="98" r="6" fill="#fff" stroke="#c9d8d0" stroke-width="1.5"/><circle cx="252" cy="98" r="6" fill="#fff" stroke="#c9d8d0" stroke-width="1.5"/>
+    <rect x="76" y="116" width="186" height="130" rx="8" fill="#fff" stroke="#c9d8d0"/>
+    <text x="88" y="136" font-size="12" font-weight="600" fill="#101418">Battery test</text>
+    <g fill="#dde3df"><rect x="88" y="146" width="160" height="5" rx="2"/><rect x="88" y="156" width="140" height="5" rx="2"/><rect x="88" y="166" width="116" height="5" rx="2"/></g>
+    <rect x="88" y="180" width="162" height="22" rx="5" fill="#e6f5c8"/><text x="98" y="195" font-size="9.5" fill="#00463c">why this step matters</text>
+    <rect x="88" y="212" width="74" height="22" rx="11" fill="#00463c"/><text x="125" y="227" font-size="9.5" font-weight="600" text-anchor="middle" fill="#fff">Yes, done</text>
+    <rect x="170" y="212" width="50" height="22" rx="11" fill="#fff" stroke="#00463c"/><text x="195" y="227" font-size="9.5" font-weight="600" text-anchor="middle" fill="#00463c">No</text>
+    <rect x="272" y="64" width="96" height="182" rx="8" fill="#f1f5f3" stroke="#c9d8d0"/>
+    <text x="282" y="81" font-size="9" font-weight="600" fill="#101418">Calibration record</text>
+    <rect x="282" y="92" width="34" height="5" rx="2" fill="#c9d8d0"/><rect x="324" y="92" width="34" height="5" rx="2" fill="#5c8f7f"/><rect x="282" y="106" width="34" height="5" rx="2" fill="#c9d8d0"/><rect x="324" y="106" width="28" height="5" rx="2" fill="#5c8f7f"/><rect x="282" y="120" width="34" height="5" rx="2" fill="#c9d8d0"/><rect x="324" y="120" width="36" height="5" rx="2" fill="#5c8f7f"/><rect x="282" y="134" width="34" height="5" rx="2" fill="#c9d8d0"/><rect x="324" y="134" width="22" height="5" rx="2" fill="#5c8f7f"/><rect x="282" y="148" width="34" height="5" rx="2" fill="#c9d8d0"/><rect x="324" y="148" width="30" height="5" rx="2" fill="#5c8f7f"/><rect x="282" y="162" width="34" height="5" rx="2" fill="#c9d8d0"/><rect x="324" y="162" width="26" height="5" rx="2" fill="#5c8f7f"/><rect x="282" y="176" width="34" height="5" rx="2" fill="#c9d8d0"/><rect x="324" y="176" width="34" height="5" rx="2" fill="#5c8f7f"/>
+    <rect x="282" y="196" width="76" height="18" rx="4" fill="#ffe3dd" stroke="#ff6f59"/><text x="320" y="208.5" font-size="9" text-anchor="middle" fill="#c2412d">1 finding</text>
+    <rect x="282" y="220" width="76" height="18" rx="4" fill="#fff" stroke="#00463c"/><text x="320" y="232.5" font-size="9" text-anchor="middle" fill="#00463c">PDF report</text>
+    <text x="200" y="282" font-size="12" fill="#4b5751" text-anchor="middle">diagnose · calibrate · document</text>
+    </g>
+  </symbol>
+  <symbol id="s-camp" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <path d="M268 37 q28 -12 56 -8 q28 -4 54 8 q-26 10 -54 6 q-28 4 -56 -6z" fill="#e6f5c8" stroke="#2f6f5e" stroke-width="1.2"/>
+    <path d="M258 196 L292 150 L310 174 L340 134 L384 196Z" fill="#dbe3df"/>
+    <path d="M292 150 l-8 11 l6 -3 l4 5 l5 -4z M340 134 l-9 12 l7 -4 l5 6 l6 -5z" fill="#fff"/>
+    <path d="M18 196 H384" stroke="#9aa7a0" stroke-width="2"/>
+    <g fill="none" stroke="#9aa7a0" stroke-width="1.5" stroke-dasharray="4 4"><path d="M72 190 V150"/><path d="M200 190 V150"/><path d="M324 190 V136"/></g>
+    <path d="M92 104 Q128 118 134 190" fill="none" stroke="#ff6f59" stroke-width="1.8" stroke-dasharray="5 4"/><circle cx="134" cy="196" r="4" fill="#ff6f59"/>
+    <g fill="#fff" stroke="#00463c" stroke-width="2"><ellipse cx="72" cy="92" rx="18" ry="22"/><ellipse cx="200" cy="92" rx="18" ry="22"/><ellipse cx="324" cy="78" rx="18" ry="22"/></g>
+    <g fill="#00463c"><path d="M68 113 h8 l-2 6 h-4z"/><path d="M196 113 h8 l-2 6 h-4z"/><path d="M320 99 h8 l-2 6 h-4z"/><circle cx="72" cy="196" r="4"/><circle cx="200" cy="196" r="4"/><circle cx="324" cy="196" r="4"/></g>
+    <g stroke="#101418" stroke-width="1.3"><path d="M72 119 V134"/><path d="M200 119 V134"/><path d="M324 105 V120"/></g>
+    <rect x="62" y="134" width="20" height="14" rx="3" fill="#00463c"/>
+    <rect x="186" y="134" width="13" height="14" rx="3" fill="#00463c"/><rect x="201" y="134" width="13" height="14" rx="3" fill="#fff" stroke="#00463c" stroke-width="1.5"/>
+    <rect x="314" y="120" width="20" height="14" rx="3" fill="#00463c"/>
+    <g font-family="Inter,sans-serif" text-anchor="middle">
+      <g font-size="9.5" fill="#4b5751"><text x="200" y="60">PCFH + reference instrument</text><text x="323" y="20">polar stratospheric cloud</text><text x="139" y="182" text-anchor="start">recovered</text></g>
+      <g font-size="12" font-weight="600" fill="#101418"><text x="72" y="216">Zurich</text><text x="200" y="216">Lindenberg</text><text x="324" y="216">Ny-Ålesund</text></g>
+      <g font-size="10" fill="#4b5751"><text x="72" y="231">Switzerland · 47° N</text><text x="200" y="231">Germany · 52° N</text><text x="324" y="231">Spitsbergen · 79° N</text></g>
+      <g font-size="10.5" font-weight="600" fill="#00463c"><text x="72" y="248">13 test flights</text><text x="200" y="248">comparison flights</text><text x="324" y="248">Arctic campaign · 4 flights</text></g>
+      <text x="200" y="282" font-size="12" fill="#4b5751">one instrument, three campaign sites</text>
+    </g>
+  </symbol>
+
+<symbol id="s-drone" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <path d="M18 226 H384" stroke="#9aa7a0" stroke-width="2"/>
+    <rect x="252" y="221" width="132" height="10" rx="2" fill="#3a4045"/><g fill="#fff"><rect x="258" y="223" width="3" height="6"/><rect x="264" y="223" width="3" height="6"/><rect x="270" y="223" width="3" height="6"/><rect x="300" y="225" width="14" height="2"/><rect x="326" y="225" width="14" height="2"/><rect x="352" y="225" width="14" height="2"/></g>
+    <path d="M292 222 L40 94" stroke="#ff6f59" stroke-width="2" stroke-dasharray="7 6"/>
+    <rect x="30" y="28" width="162" height="22" rx="11" fill="#e6f5c8" stroke="#2f6f5e" stroke-width="1.2"/>
+    <g transform="translate(84 116) rotate(27) scale(-.5 .5) translate(-43 -9)"><path d="M0 9 Q5 1 18 0 H70 Q82 2 86 9 Q82 15 70 16 H12 Q3 15 0 9Z" fill="#2f6f5e"/><path d="M36 9 L56 34 H65 L52 9Z" fill="#5c8f7f"/><path d="M68 2 L80 -16 H87 L79 4Z" fill="#2f6f5e"/><g fill="#e6f5c8"><rect x="14" y="5" width="4" height="3" rx="1"/><rect x="22" y="5" width="4" height="3" rx="1"/><rect x="30" y="5" width="4" height="3" rx="1"/></g></g>
+    <path d="M246 222 A46 46 0 0 1 251 201.100" fill="none" stroke="#c2412d" stroke-width="1.5"/>
+    <ellipse cx="312" cy="86" rx="62" ry="17" fill="none" stroke="#ff6f59" stroke-width="2" stroke-dasharray="7 6"/>
+    <ellipse cx="312" cy="88" rx="22" ry="5" fill="#dbe3df" stroke="#9aa7a0" stroke-width="1.2"/><path d="M298 92 v8 M312 93 v8 M326 92 v8" stroke="#3a4045" stroke-width="1.5"/><rect x="310.500" y="72" width="3" height="15" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><circle cx="312" cy="70" r="2.500" fill="#ff6f59"/>
+    <g transform="translate(252 82) scale(.5)"><path d="M-30 -5 H30" stroke="#00463c" stroke-width="4" stroke-linecap="round"/><g fill="#5c8f7f"><ellipse cx="-30" cy="-10" rx="15" ry="3.500"/><ellipse cx="30" cy="-10" rx="15" ry="3.500"/></g><rect x="-15" y="-9" width="30" height="12" rx="5" fill="#00463c"/></g>
+    <path d="M316 220 V166" stroke="#3a4045" stroke-width="3"/><g fill="#fff" stroke="#00463c" stroke-width="1.4"><rect x="308" y="170" width="16" height="7" rx="1.5"/><rect x="308" y="184" width="16" height="7" rx="1.5"/><rect x="308" y="198" width="16" height="7" rx="1.5"/></g>
+    <g fill="none" stroke="#ff6f59" stroke-width="2" stroke-linecap="round"><path d="M300 178 a10 10 0 0 0 0 14"/><path d="M292 172 a18 18 0 0 0 0 26"/></g>
+    <path d="M70 198 Q96 176 134 160" fill="none" stroke="#2f6f5e" stroke-width="1.5" stroke-dasharray="2 4"/>
+    <rect x="44" y="198" width="46" height="26" rx="4" fill="#fff" stroke="#00463c" stroke-width="2"/><path d="M50 216 l7 -6 l6 4 l8 -9 l6 5 l7 -4" fill="none" stroke="#ff6f59" stroke-width="1.6"/><path d="M58 224 v2 M76 224 v2" stroke="#00463c" stroke-width="2"/>
+    <g transform="translate(152 150)">
+      <path d="M-30 -5 H30" stroke="#00463c" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#5c8f7f"><ellipse cx="-30" cy="-10" rx="15" ry="3"/><ellipse cx="30" cy="-10" rx="15" ry="3"/></g>
+      <path d="M-30 -5 V-10 M30 -5 V-10" stroke="#00463c" stroke-width="2"/>
+      <rect x="-15" y="-9" width="30" height="12" rx="5" fill="#00463c"/>
+      <circle cx="0" cy="-12" r="3" fill="#e6f5c8" stroke="#00463c" stroke-width="1.2"/>
+      <rect x="-8" y="3" width="16" height="10" rx="2" fill="#fff" stroke="#00463c" stroke-width="1.5"/><path d="M0 13 V20" stroke="#00463c" stroke-width="1.5"/>
+      <path d="M-13 3 l-5 12 M13 3 l5 12" stroke="#00463c" stroke-width="1.5"/>
+    </g>
+    <g font-family="Inter,sans-serif">
+      <text x="196" y="140" font-size="11.5" font-weight="600" fill="#101418">measurement drone</text><text x="196" y="154" font-size="10" fill="#4b5751">receiver · RTK positioning</text>
+      <text x="44" y="82" font-size="10.5" fill="#c2412d">approach path</text>
+      <text x="219" y="216" font-size="11" font-weight="600" fill="#c2412d">3°</text>
+      <text x="111" y="42.500" font-size="10.5" font-weight="600" fill="#00463c" text-anchor="middle">autonomous flight programs</text>
+      <text x="312" y="34" font-size="10" fill="#4b5751" text-anchor="middle">orbit around a Doppler VOR</text>
+      <text x="332" y="178" font-size="10" fill="#4b5751">landing</text><text x="332" y="190" font-size="10" fill="#4b5751">system</text><text x="332" y="202" font-size="10" fill="#4b5751">antenna</text>
+      <text x="318" y="246" font-size="10" fill="#4b5751" text-anchor="middle">runway</text>
+      <text x="67" y="244" font-size="10.5" fill="#101418" text-anchor="middle">ground station</text><text x="67" y="257" font-size="10" fill="#4b5751" text-anchor="middle">live results</text>
+      <text x="200" y="282" font-size="12" fill="#4b5751" text-anchor="middle">autonomous approaches and orbits, measured in the air</text>
+    </g>
+  </symbol>
+
+<symbol id="s-sonde" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <g font-family="Inter,sans-serif" font-size="11" fill="#101418">
+    <path d="M24 252 V36" stroke="#9aa7a0" stroke-width="1.5"/><path d="M20 43 l4 -8 l4 8" fill="none" stroke="#9aa7a0" stroke-width="1.5"/>
+    <text x="32" y="256" fill="#4b5751">ground</text><text x="32" y="42" fill="#4b5751">stratosphere</text>
+    <path d="M40 240 Q76 226 92 150" fill="none" stroke="#9aa7a0" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <ellipse cx="112" cy="96" rx="34" ry="40" fill="#fff" stroke="#00463c" stroke-width="2"/>
+    <path d="M107 135 h10 l-2 8 h-6z" fill="#00463c"/>
+    <path d="M112 143 V192" stroke="#101418" stroke-width="1.5"/>
+    <rect x="97" y="182" width="8" height="12" rx="2" fill="#5c8f7f"/><rect x="119" y="182" width="8" height="12" rx="2" fill="#5c8f7f"/>
+    <rect x="90" y="192" width="44" height="30" rx="5" fill="#00463c"/>
+    <text x="112" y="211" font-size="10" font-weight="600" fill="#fff" text-anchor="middle">PCFH</text>
+    <path d="M112 222 V232" stroke="#101418" stroke-width="1.5"/>
+    <rect x="100" y="232" width="24" height="16" rx="3" fill="#fff" stroke="#00463c" stroke-width="1.5"/>
+    <g fill="none" stroke="#ff6f59" stroke-width="2" stroke-linecap="round"><path d="M132 236 a6 6 0 0 1 0 8"/><path d="M138 232 a12 12 0 0 1 0 16"/></g>
+    <text x="150" y="239" fill="#4b5751" font-size="10">radio-</text><text x="150" y="250" fill="#4b5751" font-size="10">sonde</text>
+    <rect x="188" y="30" width="200" height="228" rx="10" fill="#fff" stroke="#c9d8d0"/>
+    <text x="202" y="52" font-size="12" font-weight="600">Measuring principle</text>
+    <rect x="211" y="85" width="26" height="14" rx="3" fill="#3a4045" transform="rotate(47 224 92)"/>
+    <rect x="327" y="85" width="26" height="14" rx="3" fill="#00463c" transform="rotate(-47 340 92)"/>
+    <text x="226" y="74" text-anchor="middle" fill="#4b5751" font-size="10.5">light source</text><text x="340" y="74" text-anchor="middle" fill="#4b5751" font-size="10.5">detector</text>
+    <g fill="none" stroke="#ff6f59" stroke-width="2"><path d="M233 102 L282 155"/><path d="M282 155 L328 105"/></g>
+    <path d="M324.500 115 l4.500 -11 l-10.500 5z" fill="#ff6f59"/>
+    <rect x="260" y="160" width="44" height="8" rx="1.5" fill="#00463c"/><circle cx="264.0" cy="157.5" r="2.6" fill="#fff" stroke="#5c8f7f" stroke-width=".8"/><circle cx="268.5" cy="157.5" r="2.6" fill="#fff" stroke="#5c8f7f" stroke-width=".8"/><circle cx="273.0" cy="157.5" r="2.6" fill="#fff" stroke="#5c8f7f" stroke-width=".8"/><circle cx="277.5" cy="157.5" r="2.6" fill="#fff" stroke="#5c8f7f" stroke-width=".8"/><circle cx="282.0" cy="157.5" r="2.6" fill="#fff" stroke="#5c8f7f" stroke-width=".8"/><circle cx="286.5" cy="157.5" r="2.6" fill="#fff" stroke="#5c8f7f" stroke-width=".8"/><circle cx="291.0" cy="157.5" r="2.6" fill="#fff" stroke="#5c8f7f" stroke-width=".8"/><circle cx="295.5" cy="157.5" r="2.6" fill="#fff" stroke="#5c8f7f" stroke-width=".8"/><circle cx="300.0" cy="157.5" r="2.6" fill="#fff" stroke="#5c8f7f" stroke-width=".8"/>
+    <rect x="250" y="168" width="64" height="18" fill="#ff6f59"/><g stroke="#fff" stroke-width="1.5" opacity=".8"><path d="M260 168v18M270 168v18M280 168v18M290 168v18M300 168v18"/></g>
+    <rect x="240" y="186" width="84" height="12" rx="2" fill="#9aa7a0"/><rect x="248" y="198" width="5" height="11" fill="#9aa7a0"/><rect x="258" y="198" width="5" height="11" fill="#9aa7a0"/><rect x="268" y="198" width="5" height="11" fill="#9aa7a0"/><rect x="278" y="198" width="5" height="11" fill="#9aa7a0"/><rect x="288" y="198" width="5" height="11" fill="#9aa7a0"/><rect x="298" y="198" width="5" height="11" fill="#9aa7a0"/><rect x="308" y="198" width="5" height="11" fill="#9aa7a0"/>
+    <path d="M258 158 H248" stroke="#101418" stroke-width="1"/><text x="245" y="161.500" text-anchor="end" font-size="10.5">frost layer</text>
+    <path d="M350 100 H372 V177 H320" fill="none" stroke="#00463c" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M326 173 l-7 4 l7 4z" fill="#00463c"/>
+    <text x="366" y="146" text-anchor="end" font-size="10.5" fill="#00463c">control loop</text>
+    <text x="282" y="225" text-anchor="middle" font-size="10.5">Peltier cooler under the mirror</text>
+    <text x="288" y="246" text-anchor="middle" font-size="11" font-weight="600" fill="#00463c">mirror temperature = frost point</text>
+    </g>
+  </symbol>
+  <symbol id="s-edb" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <g font-family="Inter,sans-serif" font-size="11" fill="#101418">
+    <text x="176" y="40" text-anchor="middle" fill="#4b5751">electrodynamic balance</text>
+    <rect x="116" y="50" width="120" height="150" rx="14" fill="#fff" stroke="#9aa7a0" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="22" y="116" width="46" height="18" rx="4" fill="#3a4045"/><text x="45" y="150" text-anchor="middle" fill="#4b5751">illumination</text>
+    <path d="M68 125 H244" stroke="#ff6f59" stroke-width="2.5" opacity=".55"/>
+    <g fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-dasharray="3 3"><path d="M146 98 Q136 125 146 152"/><path d="M206 98 Q216 125 206 152"/><path d="M162 100 Q156 125 162 150"/><path d="M190 100 Q196 125 190 150"/></g>
+    <g fill="none" stroke="#3a4045" stroke-width="3.5"><ellipse cx="176" cy="92" rx="38" ry="9"/><ellipse cx="176" cy="158" rx="38" ry="9"/></g>
+    <g fill="#ff6f59"><circle cx="176" cy="110" r="4"/><circle cx="176" cy="125" r="4"/><circle cx="176" cy="140" r="4"/></g>
+    <text x="176" y="188" text-anchor="middle" font-size="10" fill="#4b5751">levitated droplets</text>
+    <ellipse cx="256" cy="125" rx="5" ry="17" fill="#e6f5c8" stroke="#00463c" stroke-width="1.5"/><ellipse cx="271" cy="125" rx="4" ry="12" fill="#e6f5c8" stroke="#00463c" stroke-width="1.5"/>
+    <rect x="278" y="115" width="20" height="20" fill="#5c8f7f"/>
+    <rect x="298" y="107" width="46" height="36" rx="5" fill="#00463c"/><circle cx="321" cy="125" r="8" fill="#101418"/><circle cx="321" cy="125" r="3.5" fill="#9aa7a0"/>
+    <text x="320" y="98" text-anchor="middle">monochrome camera</text>
+    <text x="244" y="162" fill="#4b5751" font-size="10">lens system</text>
+    <path d="M330 143 V170" stroke="#101418" stroke-width="1.5"/>
+    <rect x="296" y="170" width="68" height="38" rx="4" fill="#2f6f5e"/><rect x="304" y="178" width="18" height="14" rx="2" fill="#101418"/><g fill="#e6f5c8"><rect x="330" y="176" width="26" height="3"/><rect x="330" y="182" width="26" height="3"/></g>
+    <text x="330" y="202" text-anchor="middle" font-size="9.5" fill="#fff">Raspberry Pi</text>
+    <path d="M97 226 V212 H140 V200" fill="none" stroke="#101418" stroke-width="1.5"/><path d="M112 207 l12 10 v-10 l-12 10z" fill="#101418"/>
+    <rect x="22" y="226" width="150" height="42" rx="5" fill="#00463c"/><circle cx="36" cy="247" r="3.5" fill="#e6f5c8"/>
+    <text x="102" y="244" text-anchor="middle" font-weight="600" fill="#fff">24 V control unit</text><text x="102" y="259" text-anchor="middle" font-size="9.5" fill="#e6f5c8">valves · pressure switch</text>
+    <path d="M212 200 V247 H262" fill="none" stroke="#101418" stroke-width="1.5"/><path d="M256 243 l8 4 l-8 4z" fill="#101418"/>
+    <rect x="264" y="228" width="114" height="38" rx="6" fill="#f1f5f3" stroke="#9aa7a0" stroke-width="1.5" stroke-dasharray="5 4"/><text x="321" y="251" text-anchor="middle">mass spectrometer</text>
+    </g>
+  </symbol>
+  <symbol id="s-dvor" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <ellipse cx="200" cy="212" rx="152" ry="34" fill="#5c8f7f" opacity=".45"/>
+    <rect x="238" y="190" width="30" height="22" fill="#fff" stroke="#9aa7a0"/><g fill="#ff6f59"><rect x="238" y="190" width="10" height="7"/><rect x="258" y="190" width="10" height="7"/><rect x="248" y="197" width="10" height="7"/><rect x="238" y="204" width="10" height="8"/><rect x="258" y="204" width="10" height="8"/></g>
+    <rect x="178" y="200" width="44" height="16" rx="4" fill="#fff" stroke="#9aa7a0"/><rect x="178" y="208" width="44" height="3" fill="#ff6f59"/><rect x="184" y="202" width="26" height="5" rx="1" fill="#3a4045"/><circle cx="188" cy="217" r="4" fill="#101418"/><circle cx="212" cy="217" r="4" fill="#101418"/>
+    <path d="M62 161.6 V219.3" stroke="#3a4045" stroke-width="4" stroke-linecap="round"/><path d="M112 176.8 V232.7" stroke="#3a4045" stroke-width="4" stroke-linecap="round"/><path d="M164 183.7 V238.0" stroke="#3a4045" stroke-width="4" stroke-linecap="round"/><path d="M236 183.7 V238.0" stroke="#3a4045" stroke-width="4" stroke-linecap="round"/><path d="M288 176.8 V232.7" stroke="#3a4045" stroke-width="4" stroke-linecap="round"/><path d="M338 161.6 V219.3" stroke="#3a4045" stroke-width="4" stroke-linecap="round"/><path d="M62 161.6 L112 232.7 M112 176.8 L62 219.3" stroke="#3a4045" stroke-width="1.6" fill="none"/><path d="M112 176.8 L164 238.0 M164 183.7 L112 232.7" stroke="#3a4045" stroke-width="1.6" fill="none"/><path d="M236 183.7 L288 232.7 M288 176.8 L236 238.0" stroke="#3a4045" stroke-width="1.6" fill="none"/><path d="M288 176.8 L338 219.3 M338 161.6 L288 232.7" stroke="#3a4045" stroke-width="1.6" fill="none"/>
+    <ellipse cx="200" cy="128" rx="172" ry="58" fill="#9aa7a0"/>
+    <ellipse cx="200" cy="119" rx="172" ry="58" fill="#dbe3df" stroke="#9aa7a0" stroke-width="1.5"/>
+    <g fill="none" stroke="#c4cfc9" stroke-width="1"><ellipse cx="200" cy="119" rx="146" ry="49"/><ellipse cx="200" cy="118" rx="122" ry="41"/><ellipse cx="200" cy="117" rx="78" ry="25"/><ellipse cx="200" cy="117" rx="52" ry="16"/></g>
+    <path d="M304 84 V52" stroke="#3a4045" stroke-width="3"/><rect x="293" y="46" width="22" height="7" rx="2" fill="#fff" stroke="#3a4045" stroke-width="1.5"/>
+    <rect x="96.0" y="104.7" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="100.5" cy="104.7" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="100.2" y="98.0" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="104.7" cy="98.0" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="108.7" y="91.6" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="113.2" cy="91.6" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="120.9" y="86.0" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="125.4" cy="86.0" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="136.3" y="81.4" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="140.8" cy="81.4" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="154.4" y="77.9" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="158.9" cy="77.9" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="174.2" y="75.8" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="178.7" cy="75.8" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="195.0" y="75.0" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="199.5" cy="75.0" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="215.8" y="75.7" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="220.3" cy="75.7" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="235.7" y="77.8" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="240.2" cy="77.8" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="253.9" y="81.2" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="258.4" cy="81.2" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="269.5" y="85.8" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="274.0" cy="85.8" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="281.9" y="91.4" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="286.4" cy="91.4" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="290.5" y="97.7" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="295.0" cy="97.7" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="294.9" y="104.4" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="299.4" cy="104.4" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/>
+    <path d="M168 136 l14 -5 l12 5 l-14 5z" fill="#ff6f59"/>
+    <ellipse cx="200" cy="119" rx="10" ry="4" fill="#9aa7a0"/><rect x="197.5" y="86" width="5" height="33" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><circle cx="200" cy="84" r="3.2" fill="#ff6f59"/>
+    <rect x="295.0" y="111.3" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="299.5" cy="111.3" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="290.8" y="118.0" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="295.3" cy="118.0" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="282.3" y="124.4" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="286.8" cy="124.4" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="270.1" y="130.0" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="274.6" cy="130.0" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="254.7" y="134.6" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="259.2" cy="134.6" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="236.6" y="138.1" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="241.1" cy="138.1" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="216.8" y="140.2" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="221.3" cy="140.2" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="196.0" y="141.0" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="200.5" cy="141.0" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="175.2" y="140.3" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="179.7" cy="140.3" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="155.3" y="138.2" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="159.8" cy="138.2" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="137.1" y="134.8" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="141.6" cy="134.8" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="121.5" y="130.2" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="126.0" cy="130.2" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="109.1" y="124.6" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="113.6" cy="124.6" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="100.5" y="118.3" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="105.0" cy="118.3" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><rect x="96.1" y="111.6" width="9" height="8" fill="#fff" stroke="#5c8f7f" stroke-width="1"/><ellipse cx="100.6" cy="111.6" rx="4.5" ry="2" fill="#fff" stroke="#5c8f7f" stroke-width="1"/>
+    <path d="M300 236 v8 M346 236 v8" stroke="#3a4045" stroke-width="2"/><rect x="290" y="214" width="66" height="22" rx="3" fill="#fff" stroke="#00463c" stroke-width="1.5"/>
+    <g font-family="Inter,sans-serif" font-size="11" fill="#101418">
+    <text x="323" y="229" text-anchor="middle" font-size="10" font-weight="700" fill="#00463c">DVOR/DME</text>
+    <text x="22" y="36">antenna ring</text><path d="M58 41 L112 96" stroke="#101418" stroke-width="1"/>
+    <text x="200" y="36" text-anchor="middle">centre antenna</text><path d="M200 42 V78" stroke="#101418" stroke-width="1"/>
+    <text x="378" y="36" text-anchor="end">DME antenna</text><path d="M340 40 L318 47" stroke="#101418" stroke-width="1"/>
+    <text x="200" y="276" text-anchor="middle" fill="#4b5751">shelter and measurement van below the counterpoise</text>
+    </g>
+  </symbol>
+  <symbol id="s-case" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eef5f1"/>
+    <circle cx="110" cy="33" r="14" fill="none" stroke="#9aa7a0" stroke-width="2.5"/>
+    <path d="M74 34 H146 L162 54 V222 a8 8 0 0 1 -8 8 H66 a8 8 0 0 1 -8 -8 V54Z" fill="#ff6f59" stroke="#c2412d" stroke-width="1.5"/>
+    <rect x="97" y="41" width="26" height="9" rx="4.5" fill="#eef5f1" stroke="#c2412d" stroke-width="1"/>
+    <path d="M110 47 a14 14 0 0 1 -9.5 -3.8" fill="none" stroke="#9aa7a0" stroke-width="2.5"/>
+    <rect x="66" y="60" width="88" height="160" rx="5" fill="#c2412d"/>
+    <rect x="70" y="64" width="80" height="152" rx="5" fill="#101418"/>
+    <rect x="78" y="76" width="64" height="26" rx="3" fill="#e6f5c8"/>
+    <circle cx="90" cy="132" r="5" fill="#3a4045"/><circle cx="110" cy="132" r="5" fill="#3a4045"/><circle cx="130" cy="132" r="5" fill="#3a4045"/><circle cx="90" cy="154" r="5" fill="#3a4045"/><circle cx="110" cy="154" r="5" fill="#3a4045"/><circle cx="130" cy="154" r="5" fill="#3a4045"/><circle cx="90" cy="176" r="5" fill="#3a4045"/><circle cx="110" cy="176" r="5" fill="#3a4045"/><circle cx="130" cy="176" r="5" fill="#3a4045"/><circle cx="90" cy="198" r="5" fill="#3a4045"/><circle cx="110" cy="198" r="5" fill="#3a4045"/><circle cx="130" cy="198" r="5" fill="#3a4045"/>
+    <path d="M254 34 H326 L342 54 V222 a8 8 0 0 1 -8 8 H246 a8 8 0 0 1 -8 -8 V54Z" fill="#ff6f59" stroke="#c2412d" stroke-width="1.5"/>
+    <rect x="277.0" y="41" width="26" height="9" rx="4.5" fill="#eef5f1" stroke="#c2412d" stroke-width="1"/>
+    <path d="M266.5 87.0 L261.2 90.1 L255.9 87.0 L255.9 81.0 L261.2 77.9 L266.5 81.0ZM323.3 87.0 L318.0 90.1 L312.7 87.0 L312.7 81.0 L318.0 77.9 L323.3 81.0ZM259.4 99.3 L254.1 102.4 L248.8 99.3 L248.8 93.2 L254.1 90.2 L259.4 93.2ZM273.6 99.3 L268.3 102.4 L263.0 99.3 L263.0 93.2 L268.3 90.2 L273.6 93.2ZM316.2 99.3 L310.9 102.4 L305.6 99.3 L305.6 93.2 L310.9 90.2 L316.2 93.2ZM330.4 99.3 L325.1 102.4 L319.8 99.3 L319.8 93.2 L325.1 90.2 L330.4 93.2ZM266.5 111.6 L261.2 114.7 L255.9 111.6 L255.9 105.5 L261.2 102.5 L266.5 105.5ZM323.3 111.6 L318.0 114.7 L312.7 111.6 L312.7 105.5 L318.0 102.5 L323.3 105.5ZM259.4 124.0 L254.1 127.0 L248.8 124.0 L248.8 117.9 L254.1 114.8 L259.4 117.9ZM273.6 124.0 L268.3 127.0 L263.0 124.0 L263.0 117.9 L268.3 114.8 L273.6 117.9ZM316.2 124.0 L310.9 127.0 L305.6 124.0 L305.6 117.9 L310.9 114.8 L316.2 117.9ZM330.4 124.0 L325.1 127.0 L319.8 124.0 L319.8 117.9 L325.1 114.8 L330.4 117.9ZM266.5 136.2 L261.2 139.3 L255.9 136.2 L255.9 130.1 L261.2 127.1 L266.5 130.1ZM323.3 136.2 L318.0 139.3 L312.7 136.2 L312.7 130.1 L318.0 127.1 L323.3 130.1ZM259.4 148.6 L254.1 151.6 L248.8 148.6 L248.8 142.4 L254.1 139.4 L259.4 142.4ZM273.6 148.6 L268.3 151.6 L263.0 148.6 L263.0 142.4 L268.3 139.4 L273.6 142.4ZM316.2 148.6 L310.9 151.6 L305.6 148.6 L305.6 142.4 L310.9 139.4 L316.2 142.4ZM330.4 148.6 L325.1 151.6 L319.8 148.6 L319.8 142.4 L325.1 139.4 L330.4 142.4ZM266.5 160.9 L261.2 163.9 L255.9 160.9 L255.9 154.8 L261.2 151.7 L266.5 154.8ZM323.3 160.9 L318.0 163.9 L312.7 160.9 L312.7 154.8 L318.0 151.7 L323.3 154.8ZM259.4 173.2 L254.1 176.2 L248.8 173.2 L248.8 167.1 L254.1 164.0 L259.4 167.1ZM273.6 173.2 L268.3 176.2 L263.0 173.2 L263.0 167.1 L268.3 164.0 L273.6 167.1ZM316.2 173.2 L310.9 176.2 L305.6 173.2 L305.6 167.1 L310.9 164.0 L316.2 167.1ZM330.4 173.2 L325.1 176.2 L319.8 173.2 L319.8 167.1 L325.1 164.0 L330.4 167.1ZM266.5 185.5 L261.2 188.5 L255.9 185.5 L255.9 179.3 L261.2 176.3 L266.5 179.3ZM323.3 185.5 L318.0 188.5 L312.7 185.5 L312.7 179.3 L318.0 176.3 L323.3 179.3ZM259.4 197.8 L254.1 200.8 L248.8 197.8 L248.8 191.6 L254.1 188.6 L259.4 191.6ZM273.6 197.8 L268.3 200.8 L263.0 197.8 L263.0 191.6 L268.3 188.6 L273.6 191.6ZM287.8 197.8 L282.5 200.8 L277.2 197.8 L277.2 191.6 L282.5 188.6 L287.8 191.6ZM302.0 197.8 L296.7 200.8 L291.4 197.8 L291.4 191.6 L296.7 188.6 L302.0 191.6ZM316.2 197.8 L310.9 200.8 L305.6 197.8 L305.6 191.6 L310.9 188.6 L316.2 191.6ZM330.4 197.8 L325.1 200.8 L319.8 197.8 L319.8 191.6 L325.1 188.6 L330.4 191.6ZM266.5 210.1 L261.2 213.1 L255.9 210.1 L255.9 203.9 L261.2 200.9 L266.5 203.9ZM280.7 210.1 L275.4 213.1 L270.1 210.1 L270.1 203.9 L275.4 200.9 L280.7 203.9ZM294.9 210.1 L289.6 213.1 L284.3 210.1 L284.3 203.9 L289.6 200.9 L294.9 203.9ZM309.1 210.1 L303.8 213.1 L298.5 210.1 L298.5 203.9 L303.8 200.9 L309.1 203.9ZM323.3 210.1 L318.0 213.1 L312.7 210.1 L312.7 203.9 L318.0 200.9 L323.3 203.9Z" fill="#eef5f1"/>
+    <g fill="none" stroke="#eef5f1" stroke-width="2.2" stroke-linejoin="round"><path d="M281.0 68 V126 H299.0 V68"/><path d="M281.0 184 V140 H299.0 V184"/></g>
+    <g font-family="Inter,sans-serif" text-anchor="middle">
+    <text x="110" y="93.500" font-size="12" font-weight="600" fill="#00463c">123 456</text>
+    <text x="110" y="254" font-size="12" font-weight="600" fill="#101418">front</text><text x="110" y="270" font-size="10.5" fill="#4b5751">display and keypad stay free</text>
+    <text x="290" y="254" font-size="12" font-weight="600" fill="#101418">back</text><text x="290" y="270" font-size="10.5" fill="#4b5751">honeycomb, latch, spring tongue</text>
+    </g>
+  </symbol>
+</defs></svg>
+
+
+
+<header class="top band">
+  <div class="wrap">
+    <div class="head">
+      <div><h1>Nico Germann</h1><p class="role">ATSEP Navigation</p><p class="role2">Air Traffic Safety Electronics Personnel, navigation systems · IT and cybersecurity point of contact</p></div>
+      <p>I work where hardware and software meet: time-critical control and measurement systems, software that talks to field equipment, and tools that put expert knowledge into a workflow. This page shows selected work from air navigation, geotechnical and atmospheric research, neuroscience and medical technology, each with its problem, approach and result.</p>
+    </div>
+    <div class="figs">
+      <div><b id="count">15</b><span>selected projects</span></div>
+      <div><b>5</b><span>fields, from medical technology to air navigation</span></div>
+      <div><b>2,000+</b><span>automated tests behind one field service application</span></div>
+      <div><b>13</b><span>balloon test flights of an instrument I co-developed</span></div>
+    </div>
+    <div class="hero"><svg viewBox="0 0 1200 300" role="img" aria-label="Illustration of the fields of work: a radio navigation beacon with an aircraft and a measurement drone, airport weather sensors, a dam with a monitoring station, a weather balloon with a sonde, a microscope with a camera, a small robot and a circuit board">
+  <rect width="1200" height="300" fill="#eef5f1"/>
+  <g fill="#fff" stroke="#c9d8d0" stroke-width="1.5"><path transform="translate(905 74)" d="M-30 22 a11 11 0 0 1 4 -21 a17 17 0 0 1 32 -5 a12 12 0 0 1 19 12 a8 8 0 0 1 -2 14z"/><path transform="translate(1080 112) scale(.8)" d="M-30 22 a11 11 0 0 1 4 -21 a17 17 0 0 1 32 -5 a12 12 0 0 1 19 12 a8 8 0 0 1 -2 14z"/><path transform="translate(420 70) scale(.7)" d="M-30 22 a11 11 0 0 1 4 -21 a17 17 0 0 1 32 -5 a12 12 0 0 1 19 12 a8 8 0 0 1 -2 14z"/></g>
+  <path d="M30 270 H1170" stroke="#c9d8d0" stroke-width="2"/>
+  <path d="M86 196 L138 84" stroke="#9aa7a0" stroke-width="1.5" stroke-dasharray="3 6"/>
+  <g transform="translate(112 48) rotate(-7)"><path d="M0 9 Q5 1 18 0 H70 Q82 2 86 9 Q82 15 70 16 H12 Q3 15 0 9Z" fill="#00463c"/><path d="M36 9 L56 34 H65 L52 9Z" fill="#2f6f5e"/><path d="M68 2 L80 -16 H87 L79 4Z" fill="#00463c"/><g fill="#e6f5c8"><rect x="14" y="5" width="4" height="3" rx="1"/><rect x="22" y="5" width="4" height="3" rx="1"/><rect x="30" y="5" width="4" height="3" rx="1"/></g></g>
+  <g transform="translate(178 150)"><path d="M-17 -3 H17" stroke="#00463c" stroke-width="2.4" stroke-linecap="round"/><g fill="#5c8f7f"><ellipse cx="-17" cy="-6.5" rx="9" ry="2"/><ellipse cx="17" cy="-6.5" rx="9" ry="2"/></g><rect x="-8" y="-6" width="16" height="8" rx="3.5" fill="#00463c"/><rect x="-4" y="2" width="8" height="6" rx="1.5" fill="#fff" stroke="#00463c" stroke-width="1.2"/><path d="M-7 2 l-3 8 M7 2 l3 8" stroke="#00463c" stroke-width="1.2"/><circle cx="0" cy="-8" r="2" fill="#ff6f59"/></g>
+  <g transform="translate(86 0)">
+    <path d="M-42 244 V270 M0 248 V270 M42 244 V270" stroke="#3a4045" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-42 246 L0 268 M0 250 L-42 268 M0 250 L42 268 M42 246 L0 268" stroke="#3a4045" stroke-width="1.2" fill="none"/>
+    <ellipse cx="0" cy="239" rx="62" ry="13" fill="#9aa7a0"/><ellipse cx="0" cy="234" rx="62" ry="13" fill="#dbe3df" stroke="#9aa7a0" stroke-width="1.2"/>
+    <rect x="34.2" y="228.9" width="5" height="6" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><rect x="24.4" y="232.3" width="5" height="6" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><rect x="7.4" y="234.2" width="5" height="6" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><rect x="-12.3" y="234.2" width="5" height="6" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><rect x="-29.3" y="232.3" width="5" height="6" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><rect x="-39.2" y="229.0" width="5" height="6" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><rect x="-39.2" y="225.1" width="5" height="6" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><rect x="-29.4" y="221.7" width="5" height="6" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><rect x="-12.4" y="219.8" width="5" height="6" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><rect x="7.3" y="219.8" width="5" height="6" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><rect x="24.3" y="221.7" width="5" height="6" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><rect x="34.2" y="225.0" width="5" height="6" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/>
+    <rect x="-1.500" y="208" width="3" height="26" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><circle cx="0" cy="206" r="2.800" fill="#ff6f59"/>
+    <g fill="none" stroke="#ff6f59" stroke-width="2" stroke-linecap="round"><path d="M-9 198 a13 13 0 0 1 18 0"/><path d="M-17 190 a24 24 0 0 1 34 0"/></g>
+  </g>
+  <g transform="translate(257 0)">
+    <path transform="translate(-6 96) scale(1.15)" d="M-30 22 a11 11 0 0 1 4 -21 a17 17 0 0 1 32 -5 a12 12 0 0 1 19 12 a8 8 0 0 1 -2 14z" fill="#fff" stroke="#9aa7a0" stroke-width="1.4"/>
+    <path d="M-8 198 V124" stroke="#ff6f59" stroke-width="2" stroke-dasharray="5 5"/>
+    <rect x="-11" y="240" width="6" height="30" fill="#3a4045"/><rect x="-23" y="204" width="30" height="38" rx="4" fill="#fff" stroke="#00463c" stroke-width="2"/><rect x="-17" y="199" width="18" height="6" rx="1.5" fill="#00463c"/><circle cx="-8" cy="226" r="4" fill="#e6f5c8" stroke="#00463c" stroke-width="1.2"/>
+    <path d="M34 270 V178" stroke="#3a4045" stroke-width="3"/><path d="M20 178 H48" stroke="#3a4045" stroke-width="2"/><circle cx="20" cy="178" r="4.500" fill="#00463c"/><circle cx="48" cy="178" r="4.500" fill="#00463c"/><circle cx="34" cy="172" r="4.500" fill="#00463c"/>
+    <path d="M34 196 l16 -5 v10z" fill="#ff6f59"/>
+  </g>
+  <g transform="translate(429 0)">
+    <path d="M-74 270 L-30 164 L-2 208 L30 146 L78 270Z" fill="#dbe3df"/>
+    <path d="M-74 270 V246 H-16 L16 206 H34 L54 270Z" fill="#9aa7a0"/>
+    <path d="M-74 246 H-16 L-5 232 H-74Z" fill="#5c8f7f"/>
+    <path d="M-16 246 L16 206" stroke="#101418" stroke-width="3.5"/>
+    <g fill="#ff6f59"><circle cx="-10" cy="238" r="3"/><circle cx="-2" cy="228" r="3"/><circle cx="6" cy="218" r="3"/><circle cx="13" cy="209" r="3"/></g>
+    <path d="M38 206 V190" stroke="#3a4045" stroke-width="2.500"/><rect x="29" y="186" width="18" height="14" rx="2" fill="#fff" stroke="#00463c" stroke-width="1.6"/><rect x="24" y="170" width="24" height="12" fill="#101418" transform="rotate(-16 36 176)"/>
+    <g fill="none" stroke="#00463c" stroke-width="1.800" stroke-linecap="round"><path d="M52 180 a6 6 0 0 1 0 9"/><path d="M57 176 a12 12 0 0 1 0 17"/></g>
+  </g>
+  <g transform="translate(600 0)">
+    <path d="M-56 268 Q-20 248 -8 186" fill="none" stroke="#9aa7a0" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <ellipse cx="0" cy="58" rx="30" ry="36" fill="#fff" stroke="#00463c" stroke-width="2"/><path d="M-5 93 h10 l-2 8 h-6z" fill="#00463c"/>
+    <path d="M0 101 V170" stroke="#101418" stroke-width="1.5"/>
+    <rect x="-13" y="160" width="7" height="11" rx="2" fill="#5c8f7f"/><rect x="6" y="160" width="7" height="11" rx="2" fill="#5c8f7f"/>
+    <rect x="-19" y="169" width="38" height="25" rx="4" fill="#00463c"/><rect x="-11" y="177" width="22" height="4" rx="1.500" fill="#e6f5c8"/>
+    <path d="M0 194 V205" stroke="#101418" stroke-width="1.5"/><rect x="-10" y="205" width="20" height="13" rx="2.500" fill="#fff" stroke="#00463c" stroke-width="1.5"/>
+    <g fill="none" stroke="#ff6f59" stroke-width="2" stroke-linecap="round"><path d="M17 207 a6 6 0 0 1 0 9"/><path d="M23 203 a12 12 0 0 1 0 17"/></g>
+  </g>
+  <g transform="translate(771 0)">
+    <path d="M-60 246 H60" stroke="#3a4045" stroke-width="4" stroke-linecap="round"/><path d="M-48 246 V270 M48 246 V270" stroke="#3a4045" stroke-width="3"/>
+    <rect x="4" y="237" width="46" height="8" rx="2" fill="#3a4045"/>
+    <path d="M40 238 V204 Q40 188 24 186" fill="none" stroke="#3a4045" stroke-width="6" stroke-linecap="round"/>
+    <rect x="11" y="170" width="14" height="42" rx="3" fill="#00463c"/><rect x="13" y="162" width="10" height="10" rx="2" fill="#3a4045"/><rect x="14" y="212" width="8" height="8" fill="#9aa7a0"/>
+    <rect x="0" y="225" width="36" height="4" rx="1" fill="#9aa7a0"/>
+    <rect x="-52" y="214" width="28" height="19" rx="3" fill="#00463c"/><rect x="-24" y="218" width="8" height="11" rx="1" fill="#3a4045"/><path d="M-38 233 V246" stroke="#3a4045" stroke-width="3"/>
+    <path d="M-16 223 H0" stroke="#ff6f59" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <polyline fill="none" stroke="#ff6f59" stroke-width="2" stroke-linejoin="round" points="-54,198 -46,198 -46,185 -37,185 -37,198 -28,198 -28,185 -19,185 -19,198 -10,198"/>
+  </g>
+  <g transform="translate(872 123) scale(.62)"><g fill="none" stroke="#ff6f59" stroke-width="3.2" stroke-linecap="round"><path d="M148 80 a20 20 0 0 1 0 24"/><path d="M160 70 a34 34 0 0 1 0 44"/><path d="M172 60 a48 48 0 0 1 0 64"/></g>
+<rect x="92" y="84" width="44" height="16" rx="6" fill="#101418"/><rect x="108" y="100" width="12" height="10" fill="#3a4045"/>
+<rect x="58" y="110" width="112" height="34" rx="8" fill="#fff" stroke="#00463c" stroke-width="2.6"/>
+<circle cx="154" cy="127" r="7" fill="#101418"/><circle cx="154" cy="127" r="3" fill="#9aa7a0"/>
+<g fill="#c9d8d0"><rect x="70" y="121" width="46" height="5" rx="2"/><rect x="70" y="131" width="30" height="5" rx="2"/></g>
+<rect x="50" y="148" width="128" height="34" rx="8" fill="#00463c"/>
+<rect x="122" y="154" width="48" height="22" rx="5" fill="#101418"/><circle cx="137" cy="165" r="4.5" fill="#e6f5c8"/><circle cx="155" cy="165" r="4.5" fill="#e6f5c8"/>
+<rect x="44" y="186" width="140" height="30" rx="8" fill="#5c8f7f"/>
+<circle cx="80" cy="216" r="20" fill="#101418"/><circle cx="80" cy="216" r="7" fill="#9aa7a0"/>
+<circle cx="160" cy="228" r="8" fill="#3a4045"/></g>
+  <g transform="translate(1114 0)">
+    <path d="M-38 260 V270 M38 260 V270" stroke="#3a4045" stroke-width="3"/>
+    <rect x="-52" y="212" width="104" height="50" rx="6" fill="#2f6f5e"/>
+    <g fill="none" stroke="#e6f5c8" stroke-width="1.5"><path d="M-42 230 H-16 M-42 244 H-16 M16 230 H42 M16 244 H30 V254 H42"/></g>
+    <g fill="#e6f5c8"><circle cx="-42" cy="230" r="2.500"/><circle cx="-42" cy="244" r="2.500"/><circle cx="42" cy="230" r="2.500"/><circle cx="42" cy="254" r="2.500"/></g>
+    <rect x="-16" y="224" width="32" height="26" rx="3" fill="#101418"/><rect x="-9" y="231" width="18" height="12" rx="1.500" fill="#3a4045"/>
+    <circle cx="-40" cy="221" r="3" fill="#ff6f59"/>
+    <path d="M-50 188 q12 -26 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#ff6f59" stroke-width="2"/>
+    <path d="M-42 188 q12 -26 24 0 t24 0 t24 0 t18 -9" fill="none" stroke="#00463c" stroke-width="1.5" stroke-dasharray="4 3"/>
+  </g>
+</svg><ul class="herocap"><li>Navigation aids</li><li>Airport weather sensors</li><li>Dam monitoring</li><li>Balloon sondes</li><li>Lab instruments</li><li>Robotics</li><li>Electronics</li></ul></div>
+  </div>
+</header>
+
+<main>
+<template id="t-ctx"><section class="band ctx" aria-labelledby="ctx-h">
+  <div class="wrap">
+    <h2 id="ctx-h">Context: where wrong is worse than off</h2>
+    <p class="lead">Air navigation ground systems guide aircraft through departure, en-route flight and landing, in any weather. Their design follows one principle: a signal that is out of tolerance must disappear before a pilot can act on it. Keeping these systems inside their limits, day and night, is the job of Air Traffic Safety Electronics Personnel.</p>
+    <div class="sk">
+      <div><b>0.5 × 10⁻⁹</b><p>The highest probability ICAO accepts that a Category III instrument landing system radiates false guidance during any one landing.</p></div>
+      <div><b>2 seconds</b><p>Time within which the monitor of a Category III localizer must shut down or hand over to standby once its signal drifts out of tolerance.</p></div>
+      <div><b>Ground and flight</b><p>Navigation aids are verified by periodic ground measurements, by inspection aircraft and by measurement drones flying the signal in space. Each figure is only as good as the calibrated instrument behind it.</p></div>
+      <div><b>Regulated competence</b><p>ATSEP specify, install, maintain, test and certify these systems. Under EU Regulation 2017/373, also applied in Switzerland, their training and competence are formally assessed and maintained.</p></div>
+    </div>
+    <p class="src">Sources: ICAO Annex 10, Volume I (radio navigation aids); ICAO Doc 8071 (testing of radio navigation aids); ICAO Doc 10057 (ATSEP competency-based training); Regulation (EU) 2017/373, Annex XIII.</p>
+  </div>
+</section></template>
+
+<section class="band idx" aria-labelledby="idx-h">
+  <div class="wrap">
+    <h2 id="idx-h">Selected work</h2>
+    <div class="about">
+      <div><h3>How to read this page</h3><p>Each project has one sheet: the challenge, my approach and the outcome, followed by a block diagram of the system and a short table of key facts. In the diagrams, dark boxes mark my own part.</p></div>
+      <div><h3>No background needed</h3><p>The projects are grouped by field, and every card below jumps to its sheet. Each group opens with one sentence in plain language, so the work can be followed without a background in the field.</p></div>
+      <div><h3>A selection, not the full record</h3><p>The projects shown here are a selection. Much of my work is day-to-day engineering for laboratories and operations and was never written up for publication.</p></div>
+    </div>
+    <div id="cards"></div>
+  </div>
+</section>
+
+<section class="band skills" aria-labelledby="sk-h">
+  <div class="wrap">
+    <h2 id="sk-h">Technology</h2>
+    <ul class="stack" id="stack"></ul>
+    <div class="sk">
+      <div><h3>Equipment and protocols</h3><p>Serial interfaces, device dialects, status codes and calibration procedures from day-to-day air navigation engineering.</p></div>
+      <div><h3>Real-time and embedded</h3><p>Time-critical control and acquisition with LabVIEW and LabVIEW Real-Time, RTOS-based embedded systems and synchronous multi-channel DAQ, guarded by watchdogs, checksums and timeouts.</p></div>
+      <div><h3>Precision measurement</h3><p>Strain gauges, four-wire PT100 and thermocouple chains, signal conditioning and calibration against reference standards, from the lab bench to field stations.</p></div>
+      <div><h3>Software you can test</h3><p>Simulators instead of hardware on the desk, thousands of automated tests, test harnesses that drive real applications, containerised start-up with Docker and automated multi-platform builds.</p></div>
+      <div><h3>Security and audit by design</h3><p>Security assessments against OWASP ASVS with penetration tests and CVSS ratings, secure development along ISO/IEC 27001 Annex A, SBOM and signed builds, controlled write access to operational equipment and maintenance records built to serve as audit evidence.</p></div>
+      <div><h3>Knowledge built into tools</h3><p>Guided workflows, input validation and generated reports for colleagues who do not code.</p></div>
+    </div>
+  </div>
+</section>
+
+<div id="sheets"></div>
+</main>
+
+<footer class="foot band">
+  <div class="wrap"><h2>Want to see more?</h2><span>I am happy to walk through code and details in person.</span><span>Contact details are in my application documents</span></div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Enlarged picture"><img alt=""></dialog>
+<script>
+{
+/* To add a project: add one object to this list. pic is either an image path (img/…) or the id of an SVG symbol (#…). note is a draft-only review note. */
+const SG="skyguide";
+const projects=[
+{id:"oge",rt:"Timing-critical protocol handling on live sensors: characters are sent one at a time and paced by the device echo, with adaptive retries; first-byte, inactivity and total deadlines are derived from the character time of the detected baud rate, from 300 to 115,200 baud; measurement telegrams that devices push in the middle of an answer are recognised and filtered out; timed calibration steps run on schedule. The simulator runs in real time or accelerated.",sec:"Because the app works on operational sensors, its security was checked in-house: an assessment against all 253 requirements of OWASP ASVS 5.0 Level 2 and a penetration test following the OWASP testing guide, rated with CVSS 3.1. All 24 findings were fixed, each with a regression test, and 472 security tests run with every change. Development follows the secure-development controls of ISO/IEC 27001:2022 Annex A. The app answers only its own computer, with host and origin checks and a content security policy; every command that could change a unit needs the technician's confirmation and initials and is logged, calibration values are range-checked and read back, an aborted calibration returns the device to automatic mode, and passwords and terminal input are never stored. SecureCRT scripts run in a sandboxed interpreter, uploads are allow-listed and checked against path traversal. Dependencies are pinned, listed in a CycloneDX SBOM and audited against known vulnerabilities with fixed patch deadlines, and the Windows programs are code-signed. Every session is logged raw, and each calibration record names the two ATSEP involved, the module serial numbers and the manufacturer reference, designed as auditable maintenance evidence.",group:"pro",ops:"What these sensors measure decides how an airport operates. Runway visual range, the distance over which a pilot on the centre line can see the runway markings or lights, is assessed at the touchdown zone, the mid-point and the stop-end, reported in steps of 25 m below 400 m and refreshed at least every 60 seconds; ICAO Annex 3 requires instruments for it on runways used for Category II and III landings. A Category I approach needs a runway visual range of at least 550 m, Category II at least 300 m, and Category III goes below that. The cloud base tells a crew whether the runway will be in sight at decision height, the pressure reading becomes the altimeter setting of every aircraft on approach, where one hectopascal corresponds to roughly 8 m of height, and the wind decides the runway in use. A sensor that is faulty or out of calibration restricts operations; a faster, repeatable diagnosis shortens the time the airport works with degraded information.",kpi:["2,000+","automated tests"],client:SG,title:"Field service app for airport weather sensors",short:"Reads out, diagnoses, calibrates and documents the sensors behind runway visual range, cloud base, pressure and wind",kind:"Full-stack application · Field diagnostics · Release 1.0",thumb:["#s-app","Schematic of the app: automated diagnosis, guided calibration and a live preview of the calibration record"],pics:[["img/oge-diagnose.jpg","The app in demo mode: a readout finds a contaminated ceilometer window and states meaning, impact and corrective action"],["img/oge-calibration.jpg","The app in demo mode: guided calibration, step 4 of 8, with a live preview of the calibration record"],["img/fieldsim.jpg","FieldSim: the app, the virtual serial cable and a simulated ceilometer, narrated live"],["img/fieldsim-faults.jpg","FieldSim: fault injection with decoded status words and key readings"],["#s-oge","Architecture: the FieldSim simulator and the app, linked by a virtual serial cable"]],
+challenge:"The weather sensors beside a runway are sophisticated optical and electronic instruments. A ceilometer is a pulsed laser radar (lidar) that finds the cloud base; a transmissometer measures how much light survives a fixed measuring path; a present weather detector tells fog from drizzle and snow by the light that particles scatter; barometers, ultrasonic wind sensors and automatic weather stations complete the picture. Each unit supervises itself, from window contamination and laser power to heaters and the backup battery, and reports its state in coded status words. On the airfield they are serviced over serial lines with terminal scripts. Every device type speaks its own dialect, and diagnosis depends on individual experience.",
+approach:"The MET Sensor Service runs entirely on the technician's notebook, without internet. It identifies the connected unit on its own, negotiates line settings, decodes status words into findings with the manual's limits and recommended actions, guides the technician through calibration step by step and writes a PDF report together with the raw log. Each guided calibration follows the procedure of its sensor family in up to eight steps: an optical hood and a battery test on the ceilometer, a blocking plate on the transmissometer, a comparison with a transfer standard within ±0.5 hPa on the barometer, a zero-wind check below 0.4 knots and north alignment on the wind sensor, and a resistance simulator at four temperatures from −20 to +40 °C on the weather station. The team's existing SecureCRT scripts run unchanged in a built-in terminal, the archive of past measurements is imported for trends per station, and the fleet appears on an offline national map. A purpose-built simulator, FieldSim, reproduces the devices byte for byte over a virtual serial cable (RFC 2217) and injects faults on demand, so the whole stack can be developed, tested and trained without hardware. It ships as signed, portable Windows programs that need no installation (PyInstaller, pywebview), and developers start app and simulator together with Docker Compose: slim Python images that run as a non-root user, with health checks, pinned dependencies and the port published on localhost only.",
+outcome:"Release 1.0 in December 2026, built on a field test with live operational sensors and the work packages derived from it. Seven sensor families with readout and diagnostics, six of them with guided calibration. 2,043 automated tests pass on the release code, and the built programs are checked in field and demo mode.",
+tags:["Python","FastAPI","Uvicorn","Pydantic","Jinja2","Server-Sent Events","REST API / OpenAPI","RFC 2217","pyserial","SQLite","fpdf2","Leaflet","pytest","Docker","Docker Compose","PyInstaller","pywebview","OWASP ASVS / WSTG","pip-audit","SBOM","Code signing"],
+spec:[["Sensors","Laser ceilometers, transmissometers, present weather detectors, barometers, ultrasonic wind sensors, automatic weather stations, humidity and temperature probes"],["Measured for","Runway visual range, cloud base, altimeter setting, surface wind, weather reports"],["Components","Simulator (producer) and field app (consumer), each with web UI"],["Tests","2,043 automated: core 893, app 880, simulator 270"],["Security","OWASP ASVS 5.0 Level 2, penetration test, SBOM, signed builds"],["Features","Device detection, diagnostics, guided calibration, script runs, trends, offline fleet map"],["Release","1.0, December 2026"]]},
+{id:"nav",sec:"Content stays off public platforms. Every release carries a version, a change log and a source register, and is regression-checked cell by cell against the previous release, so changes are traceable from one release to the next.",group:"pro",ops:"A DME gives aircraft their slant range to the station and underpins en-route and approach procedures. The faster a technician understands configuration, monitor limits and fault patterns, the shorter an outage and the lower the risk of a maintenance error on a live system.",kpi:["4,161","formulas, zero errors"],client:SG,title:"Navaid System Catalogue",short:"A modular, interactive engineering reference for navigation systems, generated from code",kind:"Knowledge engineering · Build pipeline",pics:[["#s-nav","Structure of the workbook (schematic, no real content)"]],
+challenge:"Knowledge about a navigation system spans manufacturer manuals, training material and configuration data; on the job it is needed in one place, quickly.",
+approach:"A modular Excel workbook produced entirely by a Python build pipeline: a shared core with branding, glossary, sources and change log, plus one module per system. The first module covers a DME in four parts, Understand, Configure, Work and Learn, with engineering calculators, a module explorer, interactive learning models, check lists with progress, an annual record with automatic assessment, a troubleshooting look-up and a 24-question quiz. A matching user guide is generated from the same sources.",
+outcome:"Release 1.0 with 32 sheets and 4,161 formulas, zero error values and 52 input validations. An automated verification compared all 6,626 numeric cells against the previous release. Designed to take further systems such as ILS and meteo as separate modules.",
+tags:["Python","openpyxl","python-docx","Excel","Automated verification","Technical writing"],
+spec:[["Scope","32 sheets, 9-page user guide"],["Formulas","4,161, zero errors"],["Validation","52 input checks"],["Release","1.0, November 2026"]]},
+{id:"meq",sec:"Each instrument carries its calibration history and change log, certificates and delivery notes are filed under a fixed naming scheme, and the inventory is reconciled against the calibration lab's list. This is the evidence an audit asks for when maintenance measurements must trace back to calibrated instruments.",group:"pro",ops:"A maintenance measurement on a navigation aid only counts when the instrument behind it carries a valid calibration. The tool enforces that rule in the workflow instead of leaving it to memory.",kpi:["7","guided workflows"],client:SG,title:"Measurement equipment management",short:"The full life cycle of calibrated test equipment, one button per step",kind:"Process automation · Excel and VBA",pics:[["#s-meq","Life cycle of a measuring instrument as the tool guides it"]],
+challenge:"A team's measuring instruments must carry a valid calibration at all times. Keeping devices, certificates, repairs and the calibration lab's list consistent across a team calls for one rule-based process.",
+approach:"An Excel and VBA application with a dashboard and forms for every step: register a device (optionally pre-filled from the lab's list), report a defect, issue a delivery note, send devices to calibration after checking availability rules, register certificates. Each action files documents under a strict naming scheme and generates PDFs, including cut-out status tags.",
+outcome:"One master inventory with calibration history, defects and change log, automatic reconciliation against the calibration lab's list, PDF status reports and a five-page user guide for the team. Version 1.4 followed a full code audit: 14 defects in status logic and error handling fixed and verified by 117 automated test steps that drive real Excel through a purpose-built test harness.",
+tags:["VBA","Excel","Forms and macros","PDF generation","Process design","Code audit","Test automation"],
+spec:[["Workflows","New device, defect, delivery note, calibration, certificate, list check, status report"],["Rules","Availability rules; no use without valid calibration"]]},
+{id:"rims",sec:"Works offline on exported logger files. Executables are built by CI from version-controlled source on every push, and the exports give monthly reporting and audits a consistent record.",group:"pro",ops:"RIMS track the GPS signals from which EGNOS derives corrections and integrity information, the basis of satellite-guided LPV approaches. A stable equipment environment is a precondition for the continuous availability of these stations.",kpi:["4","platforms per build"],client:SG,title:"RIMS Data Extractor",short:"Climate monitoring for satellite navigation ground stations (EGNOS), built for four platforms",kind:"Desktop application · Data analysis · CI/CD",pics:[["#s-rims","Redrawn view with sample curves"]],
+challenge:"Ranging and Integrity Monitoring Stations (RIMS) of the European satellite navigation overlay EGNOS house sensitive electronics. Their climate loggers produce raw files that have to be checked and reported every month.",
+approach:"A desktop application in Python with CustomTkinter and Matplotlib that imports several logger files at once, correlates them chronologically, lets the user pick parameters and periods, and computes averages, peaks, trends and alarm statistics, with an interactive zoomable chart.",
+outcome:"Clean CSV exports for reporting and audits, and a GitHub Actions matrix build that turns every push into standalone executables with PyInstaller for Windows 10/11, Windows 7, macOS and Linux.",
+tags:["Python","CustomTkinter","Matplotlib","PyInstaller","GitHub Actions"],
+spec:[["Builds","4 platforms, automated"],["Version","1.3, May 2026"]]},
+{id:"drone",group:"pro",org:"skyguide · Navigation team",kpi:["3 m","course tolerance at the runway threshold, Category III"],title:"Autonomous drone measurements of landing and navigation signals",short:"Flight programs and data evaluation for a drone that measures the signals where aircraft fly them",kind:"Flight automation · Signal measurement · Remote pilot · 3D-printed parts",secLabel:"Safety",pics:[["#s-drone","Schematic, not to scale: the drone flies the approach path that aircraft follow and orbits around a beacon, autonomously, and records the signal"]],
+rt:"According to skyguide the drone records up to 100 measurement values per second and flies with real-time kinematic satellite positioning. A flight program therefore has to hold the planned path precisely, because every value counts only at the place where it was measured.",
+challenge:"An aircraft on an instrument approach follows two radio beams down to the runway, even when the crew cannot see it: the localizer marks the centre line, the glide path the descent angle, normally 3 degrees. The margins are narrow. For the most demanding category of operation, ICAO requires the localizer course to stay within 3 m of the runway centre line at the threshold, and the glide path angle within 4 % of its nominal value, about a tenth of a degree. Whether a signal meets this can only be verified where aircraft fly it: in the air. Measurements on the ground do not reach that far and that high, and an inspection aircraft is costly, loud and bound to flight slots.",
+approach:"skyguide developed its own drone-based measurement system for this task, and the navigation team I work in operates it and develops it further. The drone carries a navigation receiver and real-time kinematic satellite positioning and shows the results on the ground while it is still in the air. A measurement is prepared as a flight program, which the drone then flies fully autonomously: an orbit at a defined radius around a station, an approach onto a runway or a pattern at a Doppler VOR station. The recorded data go into an evaluation that serves as monitoring of the signals. I wrote flight programs for these patterns and the evaluation of the data. I also fly the drone as a remote pilot and design and print parts for it.",
+outcome:"Measurement flights run as programmed patterns that can be flown again on the same path, and the recorded data go straight into the evaluation.",
+ops:"According to skyguide, drone measurements have been in operational use since 2018, correlate well with flight inspection and have allowed the hours flown by inspection aircraft to be cut by more than half, with the acceptance of the aviation authority. A drone can also measure at short notice, for example right after a corrective intervention on a system, with far less disturbance for airport operations and the neighbourhood.",
+sec:"Remote pilots are licensed under the EU drone regulation. My certificate of competency (A2) is valid until June 2030.",
+tags:["Autonomous flight programs","UAS operations","ILS","VOR","RTK GNSS","Data evaluation","Flight inspection","3D printing"],
+spec:[["Role","Flight programs, data evaluation, remote pilot, printed parts"],["Flight patterns","Orbits at a defined radius, runway approaches, patterns at Doppler VOR stations"],["Why it matters","Category III: course within 3 m at the threshold, glide angle within 4 % (ICAO Annex 10)"],["Licence","EU remote pilot certificates A1/A3 and A2, valid to 2030"],["Measured","ILS localizer and glide path, VOR"],["In use at skyguide","Since 2018"]]},
+
+{id:"centrifuge",rt:"Two time-critical paths run in parallel. The force amplifier box hands the hydraulic drive control a continuous analogue load signal for real-time, high-resolution feedback while the same signal is recorded by the DAQ. On the drive bus every TMCL frame carries a checksum, and a serial heartbeat stops the drives if communication fails.",sec:"Fail-safe design for a machine spinning at many times Earth's gravity: limit-switch logic, checksummed command frames and a serial heartbeat as fail-safe on the drive bus.",group:"geo",org:"ETH Zurich · Geotechnical research",kpi:["3","subsystems for a geotechnical centrifuge"],title:"Instrumentation for a geotechnical centrifuge",short:"Actuator control, force amplifiers, strain monitoring and sensor DAQ for scaled soil experiments in flight",kind:"Test instrumentation · LabVIEW · DAQ",pics:[["#s-cent","Schematic: centrifuge beam with model basket, actuators, sensors and DAQ"]],
+challenge:"A beam centrifuge runs scaled soil models at many times Earth's gravity. Actuators, load cells and sensors on the rotating beam must be controlled and recorded reliably while the machine spins, and the mechanical load on the structure itself has to be watched.",
+approach:"Three subsystems. An actuator control unit drives four stepper-motor electric cylinders through Trinamic TMCM-1260 controllers over RS485 with the TMCL protocol (9-byte commands with checksum), limit-switch logic, a serial heartbeat as fail-safe and a LabVIEW operator interface. A four-channel force transducer amplifier box feeds the signal of each strain-gauge load cell at the same time to the lab's HBM QuantumX DAQ and to the drive control of the hydraulic system. On the sensor side, strain gauges monitor the mechanical load on the centrifuge structure: I prepared and bonded linear and shear gauges, soldered them, fastened the wiring so that it withstands the centrifugal load, and configured and calibrated the channels in the HBM data acquisition software. I also installed and wired PT100s, laser distance and acceleration sensors, and integrated a magnetic encoder that measures the basket angle into LabVIEW.",
+outcome:"Strain gauge monitoring of the structure installed, wired and calibrated; force amplifier box and basket angle detection designed, built and commissioned; actuator control unit with LabVIEW operation built; a block diagram and work package for six connector interface boxes prepared for external manufacturing.",
+tags:["LabVIEW","RS485 / TMCL","Stepper control","Watchdog / heartbeat","HBM QuantumX","Strain gauges","Signal conditioning","OrCAD"],
+spec:[["Actuators","4 × electric cylinder, 256 microsteps, 12:1 gearbox"],["Amplifier","4 channels, ±10 V out, 1.5 mV/V"],["Strain gauges","Linear and shear types, 350 Ω, bonded and wired for the g-load"],["Training","HBK seminars 2022: strain gauge installation to VDI/VDE/GESA 2636, measuring with catman"],["Period","2023"]]},
+{id:"dam",group:"geo",org:"ETH Zurich · Geotechnical research",kpi:["Off-grid","solar-powered, with cellular remote access"],title:"Temperature monitoring station on an Alpine dam",short:"An autonomous field station from concept to installation on site",kind:"Field monitoring · Data logging",pics:[["#s-dam","Schematic: dam with asphalt core, four PT100 sensors and the solar-powered logger station"]],
+challenge:"Researchers needed long-term temperature data from the asphalt core of a dam in the Swiss Alps, at a site without mains power.",
+approach:"I took the station from concept through procurement, wiring, logger programming and calibration to installation: a Campbell Scientific CR350 logger with cellular modem and AM16/32B multiplexer, four PT100 sensors in four-wire connection on 25 m cables, calibrated against a 0.01 °C reference thermometer at 0 and 25 °C with the offsets corrected in software. A 20 W solar panel and a 12 V, 14 Ah battery power the station, which opens a daily remote-access window.",
+outcome:"Installed and running on site in November 2023.",
+tags:["Campbell Scientific","CRBasic","PT100, 4-wire","Calibration","Solar power","Cellular telemetry"],
+spec:[["Sensors","4 × PT100, 25 m cables"],["Power","20 Wp solar, 12 V / 14 Ah"],["Installed","November 2023"]]},
+{id:"adp",group:"geo",org:"ETH Zurich · Geotechnical research",kpi:["8","Hall-effect channels measuring anchor travel"],title:"Sensors for an automated drilling probe",short:"Measuring anchor travel inside an experimental probe under pressure",kind:"Sensor integration · LabVIEW",pics:[["#s-drill","Schematic: drilling probe with extendable anchors and embedded Hall sensors"]],
+challenge:"An experimental drilling probe with extendable anchors is tested in a pressure chamber. The travel of each anchor has to be measured inside the probe, in a confined space where the sensors must withstand pressure.",
+approach:"Analogue Hall sensors (TI DRV5056) bonded into the probe and potted with two-component compound and Kapton, read by a DAQ system in LabVIEW together with three pressure channels and a distance sensor.",
+outcome:"Hall-sensor measurement integrated, bonded into the probe body and read out in LabVIEW; the sensor concept for a second generation, with three distance sensors and an LVDT, defined.",
+tags:["Hall sensors","Potting and bonding","LabVIEW","DAQ","Pressure sensors"],
+spec:[["Inputs","8 Hall, 3 pressure, 1 distance"],["Period","March to September 2023"]]},
+{id:"concrete",group:"geo",org:"ETH Zurich · Geotechnical research",kpi:["25","thermocouple channels in a mobile case"],title:"Temperature logging for curing concrete",short:"A portable 25-channel measurement system for a master's thesis",kind:"Data logging · CRBasic",pics:[["#s-conc","Schematic: logger in a rugged case with thermocouples embedded in concrete"]],
+challenge:"A master's thesis needed the temperature history inside curing concrete at many points at once, on site.",
+approach:"A mobile system in a rugged case: a Campbell Scientific CR1000 logger programmed in CRBasic, 25 type K thermocouples with 15 active at a time, designed for a target accuracy of 0.1 °C.",
+outcome:"Measurement system built and ready for the thesis measurements in early 2023.",
+tags:["Campbell CR1000","CRBasic","Thermocouples","Mobile DAQ"],
+spec:[["Channels","25 type K, 15 simultaneous"],["Period","January to March 2023"]]},
+{id:"flowbath",group:"geo",org:"ETH Zurich · Geotechnical research",kpi:["2","months from idea to a tested, working drive"],title:"Stepper drive for a flow bath",short:"A motor drive with one rotary control for a thesis experiment",kind:"Embedded · Arduino",pics:[["#s-flow","Schematic: Arduino with driver, NEMA 23 stepper and speed potentiometer"]],
+challenge:"A master's thesis experiment needed a controllable motor drive within a tight budget and timeline.",
+approach:"Arduino UNO with motor shield and Trinamic driver running a NEMA 23 stepper motor, with a potentiometer as the operator control.",
+outcome:"Drive built and tested within two months, in spring 2023.",
+tags:["Arduino","C++","Stepper drive","Prototyping"],
+spec:[["Motor","NEMA 23 stepper"],["Period","March to April 2023"]]},
+{id:"lab",group:"geo",org:"ETH Zurich · Geotechnical research",kpi:["4","electronics apprentices supervised alongside the project work"],title:"Lab instrumentation service and knowledge base",short:"One contact for an institute's electronics: test rigs kept ready, knowledge moved into a wiki",kind:"Central contact for electronic instrumentation · Lab operations · Documentation",pics:[["#s-lab","Schematic: wiki page per instrument with status per phase, maintenance intervals and calibrated sensors"]],
+challenge:"Two research chairs run a large park of test rigs, data loggers and sensors. Every doctoral experiment depends on equipment that works on the day, and on knowledge about it that outlasts a single project.",
+approach:"As the central contact for electronic instrumentation I kept the rigs ready for operation and developed them further: new pressure sensors built into the ring shear apparatus and calibrated, its thermocouple chain repaired, a climate chamber verified with an independent logger measurement, the electrical junction panel of the rock laboratory rewired. In parallel I built a Notion workspace as the lab's knowledge base: one page per instrument and project with a status for design, programming, sensor calibration and commissioning, an inventory of devices and peripherals, automated maintenance intervals and shared spaces for the researchers, linked with Slack and Git.",
+outcome:"Knowledge about existing and new instruments is documented in one place and stays with the institute. Alongside the project work I supervised four electronics apprentices.",
+tags:["Notion","Slack","Git","Sensor calibration","Preventive maintenance","Technical documentation","Mentoring"],
+spec:[["Role","Central contact for electronic instrumentation"],["Knowledge base","Notion wiki with maintenance intervals, linked with Slack and Git"],["Apprentices","4 electronics apprentices supervised"],["Period","2022 to 2024"]]},
+{id:"pcfh",rt:"Closed-loop control in flight: the mirror temperature has to track the frost point continuously while the balloon climbs from the ground into the stratosphere, so controller tuning decides the quality of the measurement. Data leaves the payload live over the radiosonde's XDATA telemetry.",group:"research",org:"ETH Zurich · Institute for Atmospheric and Climate Science",kpi:["13","test flights from Zurich, plus an Arctic campaign"],title:"PCFH: a frost point hygrometer for weather balloons",short:"A refrigerant-free water vapour sonde, from the lab bench to the Arctic",kind:"Research instrumentation · Co-developer",pics:[["#s-sonde","Measuring principle: a Peltier-cooled mirror holds a frost layer while the balloon climbs into the stratosphere"],["#s-pcfh","System architecture: dual chilled-mirror sensor units, closed-loop control, radiosonde telemetry, flight camera"],["#s-camp","Field campaigns: test flights from Zurich, comparison flights in Germany and an Arctic campaign at 79° N"]],
+challenge:"Accurate water vapour profiles from the ground to the stratosphere matter for climate research. The reference instrument, the cryogenic frost point hygrometer CFH, depends on a refrigerant that is being phased out under the Montreal Protocol, so research needs a replacement.",
+approach:"The PCFH replaces the cryogen with a Peltier element: it cools a miniature mirror until frost forms, an optical detector measures the mirror's reflectance, and a control loop holds the frost layer so the mirror temperature equals the frost point. Two identical sensor units in separate flow tubes are run by one integrated control unit; data reaches the ground through the radiosonde over the XDATA protocol. As co-developer I was responsible for building the instruments: the assembly process, testing and acceptance of a highly miniaturised design, together with the bill of materials and the assembly instructions. For the lab I wrote LabVIEW software for sequence and relay tests and built a test stand that sets a defined humidity by mixing very dry compressed air with ambient air and replaces the heat sink with a thermostat-cooled copper block. An on-board camera, based on a Raspberry Pi 4 with an eight-hour rechargeable battery and a 3D-printed adapter, films the mirror throughout the flight and on the lab bench. I also tuned the controller, took part in the soundings in the field and shared responsibility for the first data analyses.",
+outcome:"13 test flights from Zurich, four flights during an Arctic campaign in Ny-Ålesund with the Alfred Wegener Institute, and comparison flights against the CFH with the German weather service. The work was presented on posters from 2020 to 2022.",
+more:[["Field campaigns","Test flights were part of the development throughout: 13 launches on weather balloons from Zurich, with the instrument recovered after landing in all but one case. In 2020 I took part in an Arctic test and measurement campaign in Ny-Ålesund on Spitsbergen, run with the Alfred Wegener Institute: four flights carried the PCFH together with a backscatter sonde, and the profiles show supersaturation, a stratospheric intrusion and a polar stratospheric cloud. For the comparison flights against the reference instrument with the German weather service in Lindenberg, I assembled the instruments and prepared the flight camera set."]],
+tags:["LabVIEW","PID control","Python","Raspberry Pi","Peltier and thermocouples","Telemetry","Field campaigns"],
+spec:[["Principle","Chilled mirror, Peltier cooled"],["Configuration","Dual sensor units, one integrated control unit"],["Telemetry","XDATA via radiosonde"],["Field campaigns","Zurich · Ny-Ålesund, Arctic · Lindenberg, Germany"],["Period","2020 to 2022"]]},
+{id:"edbms",group:"research",org:"ETH Zurich · Institute for Atmospheric and Climate Science",kpi:["Days","of reaction time on single levitated droplets"],title:"Electronics for an electrodynamic balance mass spectrometer",short:"Levitating aerosol droplets for days and reading out their chemistry",kind:"Research instrumentation · Embedded vision · Control electronics",pics:[["#s-edb","Schematic of the coupled EDB-MS setup: droplet levitation, digital imaging, valve control and mass spectrometry"]],
+challenge:"Atmospheric chemistry needs to observe how aerosol droplets age under realistic oxidant concentrations over reaction times of days. An electrodynamic balance (EDB) traps several charged droplets in an electric field and holds them for long periods; a coupled mass spectrometer (MS) then measures their chemical composition with high sensitivity. Position and size of every droplet have to be tracked throughout.",
+approach:"I developed the electronics of the coupled EDB-MS setup and was jointly responsible for its control, and contributed to the development of the test setups. For position and size determination I replaced the analogue camera with a Raspberry Pi and a digital monochrome camera behind an improved lens system with a 3D-printed spacer for higher magnification. A dedicated 24 V power and control unit in the 19-inch rack drives the valves and the pressure switch of the setup.",
+outcome:"Digital droplet imaging in place of the analogue camera system, and documented power and control electronics for the valves, presented on the institute's instrument poster.",
+tags:["Raspberry Pi","Machine vision","Optics","Control electronics","Valves and pressure control","19-inch rack"],
+spec:[["Imaging","Raspberry Pi, monochrome camera, improved lens system"],["Control","24 V supply, valves, pressure switch"],["Period","2019 to 2022"]]},
+{id:"sbox",group:"research",org:"ETH Zurich · Institute for Atmospheric and Climate Science",kpi:["4","fans controlled individually"],title:"PCFH support box",short:"Power and airflow control for the sonde in the lab, designed in-house",kind:"Embedded electronics · Arduino",pics:[["#s-sbox","Support box: microcontroller, supply and four PWM-controlled fans"]],
+challenge:"Lab operation of the sonde needs a stable supply and controllable airflow through the sensor tubes.",
+approach:"A complete in-house device: 12 V and 5 V supply for the PCFH, and an Arduino Micro (ATmega32u4) that drives four fans by PWM and reads their tachometers. Over the serial interface each fan's speed is set from 0 to 100 % and its speed in rpm is reported; in standby the box shows its status.",
+outcome:"A compact, documented unit in a single enclosure, with concept drawings and firmware.",
+tags:["Arduino","C++","PWM","Serial interface","Electronics design"],
+spec:[["Controller","ATmega32u4 (Arduino Micro)"],["Outputs","4 × fan PWM with tachometer feedback"],["Year","2020"]]},
+{id:"wind",rt:"The anemometer data had to be recorded together with the train's position, synchronously and at high time resolution, independently of the train's own data network.",group:"research",org:"ETH Zurich · Institute for Atmospheric and Climate Science",kpi:["1","full winter season in operation on a moving train"],title:"Wind measurement on a moving train",short:"A weatherproof wind station for the roof of a regional train",kind:"Measurement system · Raspberry Pi",pics:[["#s-wind","Ultrasonic wind sensor and GPS on the roof of a train"]],
+challenge:"The Appenzeller Bahn needed wind data from a moving train. A commercial ultrasonic anemometer had to be read out and logged together with the train's position, within tight limits for size, weather resistance and power supply.",
+approach:"I developed the read-out electronics and data acquisition: the ultrasonic anemometer and a GPS receiver connected to a Raspberry Pi 4 in a weatherproof housing on the train roof, independent of the train's data network, with the data accessible both locally and remotely.",
+outcome:"The station ran through an entire winter season on the train.",
+tags:["Raspberry Pi","Python","GPS","Ultrasonic anemometry","RS-232 / RS-485","Remote access"],
+spec:[["Computer","Raspberry Pi 4"],["Sensors","Ultrasonic wind sensor, GPS"]]},
+{id:"hifo",rt:"Cameras and peripheral hardware are controlled from real-time LabVIEW applications, so that frames, stimuli and microscope acquisition stay in step and every recording can be assigned to the moment of the experiment it belongs to.",group:"research",org:"University of Zurich · Brain Research Institute",kpi:["80","scientists in five research groups at the institute"],title:"Real-time control for neuroscience experiments",short:"Time-critical LabVIEW applications coupling high-speed cameras, microscopes and behavioural setups",kind:"Real-time software · LabVIEW · Experimental setups",pics:[["#s-hifo","Schematic: real-time application coordinating camera, microscope and behavioural setup"]],
+challenge:"Modern neuroscience combines several instruments in a single experiment: behavioural setups, two- and three-photon microscopes, electrophysiology and high-speed cameras. Each device runs on its own clock, yet frames, stimuli and recordings must line up precisely in time, otherwise cause and effect in the data cannot be separated. At the same time the equipment of five research groups has to stay operational while new setups are developed.",
+approach:"As the institute's electronics engineer I developed time-critical real-time applications in LabVIEW that drive high-speed cameras and additional hardware peripherals, and built computer-based controls that connect behavioural setups with microscopes and other equipment. I designed and extended experimental setups, supported neurophysiological studies on cell cultures, advised researchers on technical questions, and maintained and repaired the institute's electronic equipment, from laboratory centrifuges to custom-built devices. To understand the experiments behind the requests, I took the institute's course in neurophysiological methods: patch clamp, electrophysiology, two- and three-photon microscopy, data analysis and modelling.",
+outcome:"Took over the institute's electronics after its long-serving head of electronics retired, kept the equipment of about 80 scientists running and delivered new real-time setups for their experiments.",
+tags:["LabVIEW","Real-time applications","High-speed cameras","Hardware triggering","Microscopy","Electrophysiology","Lab infrastructure"],
+spec:[["Institute","About 80 scientists, 5 research groups"],["Methods supported","High-speed imaging, two- and three-photon microscopy, electrophysiology"],["Period","October 2021 to July 2022"]]},
+{id:"robot",planned:true,outLabel:"Status",secLabel:"Security",group:"own",org:"Current project · requirements and architecture phase",kpi:["55","requirements, each with priority and verification method"],title:"Modular indoor robot on ROS 2 and NVIDIA Jetson",short:"A rover whose behaviours are separate software packages on a safety-first base",kind:"Robotics · Systems engineering · Simulation first",pics:[["#s-robot","Concept: a compact rover and the four layers of its software and hardware"]],
+rt:"Safety and timing do not depend on Linux. A dedicated microcontroller closes the wheel-speed loop, exchanges commands and telemetry with the main computer at 50 Hz and stops the motors when commands stay away for 0.5 s. The bumper acts through the same controller, and the emergency stop cuts motor power in hardware while the computers stay alive and report it.",
+sec:"Security is part of the design: a threat model, key-only remote access, a separate network segment and ROS 2 security (SROS2) for authentication, encryption and access control between nodes. One planned mode watches the home network and the radio environment, another attacks the robot's own setup, limited by a written allow-list, to check that the hardening holds. Camera and microphone show a visible light while recording, and radio stays receive-only by default.",
+challenge:"Design a compact indoor robot that one person can build at home and that keeps growing: a new behaviour needs a new software package, never a new robot, and nothing running on top may override safety.",
+approach:"A staged engineering process with a gate after each stage: requirements, architecture, parts list and budget, simulation, bench test of every part, integration, test. The design has four layers. Real-time drive control runs on an ESP32-S3; mapping, navigation and GPU perception run on a Jetson Orin Nano with ROS 2, slam_toolbox, Nav2 and Isaac ROS. Every drive command takes one prioritised path, from emergency-stop lock and remote control to the active mode and navigation, and then passes a collision monitor. Behaviours are separate ROS 2 packages with their character in a configuration file, and the same launch files run in simulation and on the robot.",
+outcome:"Concept, requirements, architecture, parts list and roadmap are written and cross-referenced: 55 requirements with priority and verification method, eight design decisions with their reasons, and an acceptance test for each of the nine planned modes. One of them returns to the charging dock like an aircraft, with a bearing from a home-built beacon and a precision final on a marker. Next gate: the robot maps and navigates in simulation, and only then is hardware ordered.",
+tags:["ROS 2","NVIDIA Jetson","Isaac ROS","Nav2","slam_toolbox","ros2_control","ESP32-S3","MQTT","SROS2","Requirements engineering","Simulation","3D printing"],
+spec:[["Compute","Jetson Orin Nano 8 GB, two ESP32-S3"],["Sensors","2D lidar, camera, IMU, wheel encoders, bumper"],["Requirements","55, each with priority and verification method"],["Modes","9 planned, one software package each"],["Process","9 stages, a gate after each"],["Stage","Requirements and architecture written, simulation next"]]},
+{id:"ha",secLabel:"Security",group:"own",kpi:["78","automations across 60+ devices"],title:"Self-hosted smart home platform",short:"Every device in the home on one local hub that monitors itself",kind:"Home automation · System integration · Infrastructure as code",pics:[["#s-home","More than 60 devices from over 15 manufacturers on one local hub"],["#s-dash","Dashboards as code: schematic of the layout"]],
+challenge:"More than 60 devices from over 15 manufacturers speak Zigbee, Matter, Thread and vendor protocols, and each vendor app sees only its own products. The aim: one platform that runs locally, reacts to context instead of switches and reports its own faults.",
+approach:"Home Assistant on a dedicated hub is the single point of integration. Zigbee devices join through Zigbee2MQTT and an MQTT broker, Matter devices over Thread, lighting through the Hue bridge, and speakers, TV, printers and a PC through their network interfaces; HomeKit bridges pass selected devices on to Apple Home. The logic is written as automations and scripts with Jinja2 templates. Helper sensors condition the raw data first, for example a verified presence signal for the office that the running 3D printer cannot fool. The interface is code as well: Python generators build three dashboards as JSON from shared colour, grid and card definitions, and a deploy script pushes them to the hub.",
+outcome:"One platform runs the whole home: 1,405 entities, 48 integrations and 12 add-on services, in operation since November 2025. 78 automations and 39 scripts carry the logic. They combine presence, time, weather, calendars and device states, remember the state before they act and restore it afterwards. The rows below show what they do.",
+more:[["Safety","A two-stage water leak alarm at the washing machine uses two independent sensors. The first raises a critical push message, a spoken announcement, a light alarm and an alarm page on the TV and the wall tablet; the second escalates when more water appears and serves as a fallback. The all-clear comes only after both have been dry for two minutes, and the TV returns to what it showed before."],
+["Presence and light","Coming home arms a welcome sequence: the first movement in the hallway lights every room with the scene for the time of day, and half an hour later the rooms where nobody is detected go dark again. A room that stays empty dims first, comes back when someone returns and switches off after an hour. Ten minutes after the home is left everything goes off, including a ceiling lamp without a smart bulb, which a button-pushing actuator operates when a light sensor says it is still on. In the morning the system recognises getting up from the first sustained presence, ignores the robot vacuum that trips the same sensors, and raises a gentle light only while it is still dark outside."],
+["Light as information","After getting up, a lamp shows the forecast of the day as a colour for twenty minutes. On the evening before a waste collection the hallway turns yellow at the first pass, and on weekday mornings it becomes a traffic light for the minutes left to the next bus. Each time the previous light state is saved and restored."],
+["Media","A film that plays for more than ten seconds pauses the music, groups the soundbar with the room speaker and dims the bright lights; a pause brings the previous scene back, and a games console or a music app on the TV does not count. A mood deck on the dashboard starts music with matching light for a chosen zone, follows the time of day and resets itself after half an hour without music."],
+["Care and efficiency","Soil sensors report every evening which plant needs water and which needs fertiliser as well, against a threshold per plant. A reminder to ventilate comes when a room stays too humid for half an hour, only at home and never at night, and a missed one is caught up in the morning. After the home is left the PC goes to sleep, but only when it is idle, under low load and no remote session is open. Public transport departures are refreshed every three minutes during the morning commute and every fifteen minutes otherwise, which replaced a fixed polling that ran into the rate limit of the provider."]],
+ops:"The platform supervises itself. A watchdog records every automation or script that aborts with an error. A daily check stays silent unless something needs attention: devices offline for more than 24 hours, batteries that are low and have gone quiet, broken automations, a failed or overdue backup, storage above 85 %. A weekly summary lists pending updates, backups and storage. The wall tablet heals itself with a nightly cache reset, a reload when free memory runs low and a message when it stays unreachable. Automatic backups go to off-site storage.",
+sec:"Credentials stay out of the code in environment variables, and the dashboard code is versioned in a private Git repository. A VPN provides remote access. Safety alarms have a second sensor as a fallback and built-in test triggers, so the whole chain can be exercised without water on the floor.",
+tags:["Home Assistant","Zigbee2MQTT","MQTT","Matter","Thread","HomeKit","Jinja2","Python","JSON","CSS","VPN","Git"],
+spec:[["Platform","Home Assistant on a dedicated hub, 12 add-on services"],["Scale","1,405 entities, 48 integrations"],["Devices","More than 60: Zigbee 22, Hue 21, Matter 6, media and appliances 13"],["Protocols","Zigbee, Matter over Thread, MQTT, HomeKit"],["Logic","78 automations, 65 of them active, and 39 scripts"],["Interface","3 dashboards from 6 generator scripts, wall tablet"],["In operation","Since November 2025"]]},
+{id:"dvor",group:"own",kpi:["4","iterations in four weeks"],title:"DVOR/DME ground station model",short:"A radio navigation beacon (Doppler VOR) to scale, every part from one parametric script",kind:"Parametric CAD · 3D printing",pics:[["#s-dvor","Schematic of the model: counterpoise with antenna ring, centre antenna, DME antenna and site sign"]],
+challenge:"Turn the ground station of a Doppler VOR with DME, a familiar sight in air navigation, into a detailed model for the desk.",
+approach:"One parametric Python script using manifold3d and NumPy generates every part: dish, ground plate, three antenna rings, centre antennas, shelter, a measurement van with its drone, signs, test prints and a CAD assembly. Fits for magnets and spigots were calibrated with dedicated test prints.",
+outcome:"Two printable versions, a functional desk piece and a realistic display model, with multi-colour 3MF projects, optional magnets and four documented iterations in four weeks.",
+more:[["Materials and fits","Fits were calibrated on the printer with test pieces cut from the real parts. Small holes come out about 0.15 mm tighter per side while large recesses are true to size, so a 4 mm magnet gets a 4.4 mm slip-fit hole. A 45° chamfer on the spigots compensates the elephant foot of the first layer. Crush ribs were tested in three sizes and dropped, because their grip varied from print to print. Each colour sits on its own nozzle, so the printer changes nozzles instead of purging filament."]],
+tags:["Python","manifold3d","NumPy","3MF / STL","Design for printing"],
+spec:[["Antenna rings","3 variants, 2 centre antennas"],["Magnet holes","Ø 4.4 mm slip fit"],["Iterations","4, November to December 2026"]]},
+{id:"case",group:"own",kpi:["0","supports needed to print"],title:"Key ring case for a hardware token",short:"Spring-loaded slide-in case, fully parametric in CadQuery",kind:"Parametric CAD · 3D printing",pics:[["#s-case","Schematic of the case, front and back"]],
+challenge:"Carry a TOTP hardware token on a key ring without covering its display or keypad.",
+approach:"A parametric CadQuery model: slide-in pocket with chamfered lips, a latch tongue with a 1.0 mm bump, a clamping spring tongue and a honeycomb back plate. Clearances, spring pre-load and an optional engraving are parameters.",
+outcome:"Prints without supports, holds the token without play and lets it be programmed over NFC while inside the case.",
+more:[["Materials and fits","The material follows the load case: the clamping spring stays loaded for good and relaxes over time in PLA, so the case is specified in PETG. The pocket is designed around dimensions measured on the token itself instead of the data sheet values, with 0.15 mm clearance per side. Clearance, latch height and spring pre-load are parameters, so the fit can be tuned to a printer in small steps."]],
+tags:["Python","CadQuery","STEP","PETG"],
+spec:[["Outer size","48.3 × 87.7 × 6.7 mm"],["Side clearance","0.15 mm"],["Version","1.3, November 2026"]]},
+{id:"ipa",rt:"The rotor angle of a fast-spinning motor leaves little time per revolution, so the analogue front end has to deliver a clean, low-latency signal at full motor speed.",group:"app",org:"Electronics company, medical technology · Electronics apprenticeship",kpi:["2018","final apprenticeship project (IPA)"],title:"Hall-sensor measurement amplifier",short:"Measuring the phase angle of high-speed DC motors",kind:"Analog electronics · PCB design",pics:[["#s-hall","Schematic: Hall sensor on the rotor, amplifier, phase signal"]],
+challenge:"Motor controls for microsurgical instruments need the rotor phase angle of miniature, very fast DC motors, captured reliably from a weak sensor signal.",
+approach:"Concept and component evaluation, a Hall-sensor front end with signal amplifier, schematic and PCB layout, assembly and commissioning.",
+outcome:"A working measurement amplifier, verified against the requirements and documented as the final practical exam of the apprenticeship.",
+tags:["Hall sensors","Analog front end","Schematic design","PCB layout","Verification"],
+spec:[["Application","Motor control, microsurgery"],["Scope","Concept to verified board"],["Year","2018"]]},
+{id:"flexfix",group:"app",org:"Electronics company, medical technology",kpi:["2","new PCBs for the fixture"],title:"Flex print test fixture extension",short:"Production test fixture extended with status display and adapter",kind:"Test engineering · PCB design · Firmware",pics:[["#s-flex","Schematic: LED status matrix, adapter PCB, flex print under test"]],
+challenge:"An existing production test fixture for flex prints had to cover a new variant and give operators a clear pass/fail view.",
+approach:"Designed an LED matrix status PCB and an adapter PCB, modified and rebuilt the test firmware, and rewired the fixture.",
+outcome:"Extended fixture in production use for the new variant, with direct visual feedback per test point.",
+tags:["PCB design","Embedded firmware","Production testing","Wiring"],
+spec:[["Boards","LED matrix, adapter"],["Year","2019"]]},
+{id:"vtb",group:"app",org:"Electronics company, medical technology · Electronics apprenticeship",kpi:["62.7 °C","measured at the LED, 70 °C allowed"],title:"Video test box for medical imaging systems",short:"A camera-and-test-chart reference source, built to order and documented for series assembly",kind:"Test equipment · Assembly · Production documentation",pics:[["#s-vtb","Schematic: LED-lit test chart and camera module in one enclosure, feeding the monitor under test"]],
+challenge:"A test box feeds a defined camera picture into the digital and analogue video inputs of medical video monitors. A new unit was on order, and its documents had to allow faultless assembly from paper alone, without a reference unit on the bench.",
+approach:"Assembled the unit for the order: camera module, LED light source on a heat-spreading aluminium plate, controller board, shielded wiring and an adjustable test chart in an enclosure drilled to plan. Then brought the production documents up to date: bill of materials, drilling plan, wiring diagram, step-by-step assembly sequence and a print template for the test chart. The thermal budget of the LED was calculated and confirmed with a thermal camera.",
+outcome:"A product that can be assembled from its documents. The thermal margin held in the measurement: 62.7 °C at the LED with the lid closed, against an allowed 70 °C.",
+tags:["Test equipment","Production documentation","Bill of materials","Thermal design","Thermography"],
+spec:[["Contents","Camera module, LED light source, controller board, test chart"],["Documents","Bill of materials, drilling plan, wiring diagram, assembly sequence"],["LED","2.5 W at 5 V and 500 mA"],["Thermal check","62.7 °C measured, 70 °C allowed"],["Year","2016"]]}
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pic=(p,alt,cls)=>p.startsWith("#")?`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(alt)}"><use href="${esc(p)}" width="400" height="300"/></svg>`:`<img src="${esc(p)}" alt="${esc(alt)}"${cls||""}>`;
+document.getElementById("count").textContent=projects.length;
+const GROUPS=[["pro","Air navigation, skyguide","Software, tools and drone measurements for the teams that keep radio navigation aids and airport weather sensors in service."],["geo","Geotechnical test instrumentation, ETH Zurich","Measurement and control electronics for soil and rock experiments, from the laboratory to an Alpine dam. I handled the electronics of these projects on my own, from design to deployment."],["research","Research instrumentation, ETH Zurich and University of Zurich","Instruments for atmospheric science and brain research, from weather balloon sondes to real-time camera control."],["own","Personal engineering","What I build in my own time: a robot in development, a self-hosted smart home platform and parametric 3D designs."],["app","Foundations, electronics apprenticeship","Where it started: analogue electronics, circuit boards and production test equipment at an electronics company serving medical technology."]];
+const card=p=>`<a href="#${esc(p.id)}"><div class="thumb">${pic((p.thumb||p.pics[0])[0],(p.thumb||p.pics[0])[1],' loading="lazy"')}</div><div class="t"><p class="kpi"><b>${esc(p.kpi[0])}</b> ${esc(p.kpi[1])}</p><h3>${esc(p.title)}</h3><p>${esc(p.short)}</p>${p.client?`<p class="for">for skyguide</p>`:p.org?`<p class="for">${esc(p.org.split(" · ")[0])}</p>`:""}</div></a>`;
+document.getElementById("cards").innerHTML=GROUPS.filter(([g])=>projects.some(p=>p.group===g)).map(([g,name,desc])=>`<h3 class="grp">${esc(name)}</h3><p class="grpd">${esc(desc)}</p><div class="cards">${projects.filter(p=>p.group===g).map(card).join("")}</div>`).join("");
+const badge=p=>p.client?`<p class="client"><span>Commissioned by</span><img src="img/skyguide-logo.png" alt="skyguide"></p>`:p.org?`<p class="client"><span>${esc(p.org)}</span></p>`:"";
+
+// Block diagrams: b=[id,col,row,label,sub("|" = new line),kind k/x/""], l=[from,to,label], z=[label,c0,r0,c1,r1]
+const BDS={
+robot:{b:[["lid",0,0,"2D lidar","","x"],["cam",0,1,"Camera","","x"],["ha",0,2,"Home Assistant","state · requests","x"],
+ ["nav",1,0,"Mapping and navigation","slam_toolbox · Nav2","x"],["per",1,1,"GPU perception","Isaac ROS · people|docking marker","x"],["mm",1,2,"Mode manager","one mode active at a time","k"],
+ ["arb",2,0,"Command arbitration","stop · remote · mode · nav|collision monitor","k"],["mod",2,1,"Modes and skills","one ROS 2 package each|persona as data","k"],["face",2,2,"Face and speech","own microcontroller","k"],
+ ["base",3,0,"Base controller","ESP32-S3 · wheel control|0.5 s watchdog","k"],["drv",3,1,"Drive","2 motors with encoders|hardware emergency stop","x"],["sim",3,2,"Simulation","replaces sensors and drive|same launch files","k"]],
+ l:[["lid","nav",""],["cam","per",""],["ha","mm","MQTT"],["nav","arb",""],["per","mod",""],["mm","mod",""],["mod","arb",""],["mod","face",""],["arb","base","50 Hz"],["base","drv",""]],
+ z:[["Jetson Orin Nano · ROS 2",1,0,2,2]]},
+lab:{b:[["rig",0,0,"Test rigs and loggers","ring shear · triaxial|centrifuge · field stations","x"],["app",0,1,"4 apprentices","supervised lab tasks",""],
+ ["svc",1,0,"Service and upgrades","sensors · calibration|repairs · rewiring","k"],["inv",1,1,"Inventory","devices · peripherals","k"],
+ ["wiki",2,0,"Notion knowledge base","page per instrument|status per phase","k"],["mnt",2,1,"Maintenance intervals","automated","k"],
+ ["res",3,0,"Researchers","two chairs · doctoral projects","x"],["int",3,1,"Slack and Git","linked","x"]],
+ l:[["rig","svc",""],["app","svc",""],["svc","wiki","documented"],["inv","mnt",""],["wiki","mnt",""],["wiki","res",""],["wiki","int",""]]},
+vtb:{b:[["chart",0,0,"LED-lit test chart","adjustable · 2.5 W LED","x"],["cam",1,0,"Camera module","views the chart","x"],["cpu",2,0,"Controller board","video signal","x"],["mon",3,0,"Monitor under test","digital and analogue inputs","x"],
+ ["asm",0,1,"Assembly","enclosure drilled to plan|shielded wiring","k"],["doc",1,1,"Production documents","bill of materials · drilling plan|wiring · assembly sequence","k"],["th",2,1,"Thermal check","calculation and|thermal camera","k"]],
+ l:[["chart","cam","image"],["cam","cpu",""],["cpu","mon","video"]],
+ z:[["Video test box",0,0,2,0]]},
+oge:{b:[["tech",0,0,"Technician","notebook · app window",""],["sensor",0,2,"Meteo sensors in the field","7 families, serial line","x"],["sim",0,3,"FieldSim simulator","byte-exact devices|fault injection","k"],
+ ["ui",1,0,"Presentation layer","Jinja2 · Server-Sent Events","k"],["svc",1,1,"Application services","FastAPI · Pydantic validation","k"],["core",1,2,"Device core","echo-paced I/O · baud-scaled deadlines|decoding · calibration","k"],["scr",1,3,"Script sandbox","SecureCRT scripts in own|VBScript interpreter","k"],
+ ["pdf",2,0,"PDF reports","fpdf2 · calibration record","" ],["db",2,1,"SQLite","read-outs · calibrations|station change log",""],["log",2,2,"Raw session logs","every session recorded",""],["pkg",2,3,"Delivery","signed Windows programs|Docker Compose · non-root",""]],
+ l:[["tech","ui","HTTP"],["ui","svc",""],["svc","core",""],["core","sensor","serial"],["core","sim","RFC 2217"],["scr","core",""],["svc","db",""],["svc","pdf",""],["core","log",""]],
+ z:[["Runs locally · no cloud dependency",1,0,2,3]]},
+nav:{b:[["src",0,0,"Documented sources","manuals · training|configuration data","x"],["core",1,0,"Shared core","glossary · sources|change log","k"],["mod",1,1,"System modules","DME first, more to follow","k"],["build",2,0,"Python build pipeline","openpyxl · python-docx","k"],["ver",2,1,"Automated verification","6,626 cells vs. last release","k"],["wb",3,0,"Workbook release","32 sheets · 4,161 formulas",""],["guide",3,1,"User guide","generated, 9 pages",""]],
+ l:[["src","core",""],["src","mod",""],["core","build",""],["mod","build",""],["build","ver","each release"],["build","wb",""],["build","guide",""]]},
+meq:{b:[["user",0,0,"Team member","dashboard · forms",""],["app",1,0,"Excel / VBA application","7 guided workflows","k"],["rules",1,1,"Rule checks","availability · valid|calibration","k"],["inv",2,0,"Master inventory","calibration history|change log",""],["docs",2,1,"Document filing","fixed naming scheme",""],["pdf",2,2,"PDF output","delivery notes · status tags|reports",""],["lab",3,0,"Calibration lab list","external","x"],["cert",3,1,"Certificates","from the calibration lab","x"]],
+ l:[["user","app",""],["app","rules",""],["app","inv",""],["app","docs",""],["app","pdf",""],["lab","inv","reconcile"],["cert","docs","register"]]},
+rims:{b:[["lg",0,0,"RIMS climate loggers","raw log files","x"],["imp",1,0,"Import and correlation","several files|chronological","k"],["ana",2,0,"Analysis","averages · peaks|trends · alarms","k"],["csv",3,0,"CSV export","reporting · audits",""],["ch",3,1,"Interactive chart","Matplotlib, zoomable",""],
+ ["src",0,2,"Source code","Python · CustomTkinter","k"],["ci",1,2,"GitHub Actions","matrix build on every push","k"],["exe",2,2,"Standalone executables","PyInstaller",""],["os",3,2,"4 target platforms","Windows 10/11 · Windows 7|macOS · Linux",""]],
+ l:[["lg","imp",""],["imp","ana",""],["ana","csv",""],["ana","ch",""],["src","ci",""],["ci","exe",""],["exe","os",""]],
+ z:[["Data path · offline",0,0,3,1],["Delivery pipeline",0,2,3,2]]},
+drone:{b:[["nav",0,0,"Navigation aid","ILS localizer · glide path|Doppler VOR","x"],["sig",1,0,"Signal in space","approach path · orbit",""],["uav",2,0,"Measurement drone","receiver · RTK positioning","x"],["gs",3,0,"Ground station","live results","x"],
+ ["prt",0,1,"3D-printed parts","designed and printed|for the drone","k"],["fp",1,1,"Flight programs","autonomous orbits|and approaches","k"],["rp",2,1,"Remote pilot","EU certificates A1/A3, A2","k"],["ev",3,1,"Data evaluation","monitoring of the signals","k"],["rec",3,2,"Measurement record","complements flight inspection",""]],
+ l:[["nav","sig",""],["sig","uav",""],["uav","gs","data link"],["fp","uav",""],["rp","uav",""],["gs","ev",""],["ev","rec",""]]},
+centrifuge:{b:[["op",0,0,"LabVIEW operator UI","control · status","k"],["bus",1,0,"RS485 · TMCL","checksummed frames|serial heartbeat","k"],["drv",2,0,"4 × TMCM-1260","stepper controllers",""],["cyl",3,0,"4 electric cylinders","limit switches","x"],
+ ["lc",0,1,"Load cells","on the model","x"],["amp",1,1,"Force amplifier box","4 channels, dual output","k"],["daq",2,1,"HBM QuantumX","lab data acquisition","x"],["sg",3,1,"Strain gauges","linear and shear · 350 Ω|bonded on the structure","k"],["hyd",2,2,"Hydraulic drive control","existing system","x"]],
+ l:[["op","bus",""],["bus","drv",""],["drv","cyl",""],["lc","amp",""],["amp","daq",""],["sg","daq",""],["amp","hyd",""]],
+ z:[["Actuator control unit",1,0,2,0]]},
+dam:{b:[["pt",0,0,"4 × PT100","4-wire, 25 m cables","x"],["cal",0,1,"Calibration","0.01 °C reference|at 0 and 25 °C","k"],["mux",1,0,"AM16/32B","multiplexer","x"],["log",2,0,"CR350 logger","logger program|offsets corrected","k"],["pwr",2,1,"Solar power","20 W panel|12 V, 14 Ah battery",""],["mod",3,0,"Cellular modem","daily remote-access window",""]],
+ l:[["cal","pt","offsets"],["pt","mux",""],["mux","log",""],["pwr","log",""],["log","mod",""]],
+ z:[["Autonomous field station",0,0,3,1]]},
+adp:{b:[["hall",0,0,"Analogue Hall sensors","TI DRV5056|bonded and potted","k"],["pr",0,1,"3 pressure channels","","x"],["ds",0,2,"Distance sensor","","x"],["daq",1,1,"DAQ hardware","","x"],["lv",2,1,"LabVIEW acquisition","all channels together","k"]],
+ l:[["hall","daq",""],["pr","daq",""],["ds","daq",""],["daq","lv",""]]},
+concrete:{b:[["tc",0,0,"25 × type K thermocouples","15 active at a time","x"],["log",1,0,"CR1000 logger","CRBasic program|target 0.1 °C","k"],["out",2,0,"Temperature records","curing concrete",""]],
+ l:[["tc","log",""],["log","out",""]],z:[["Mobile rugged case",1,0,1,0]]},
+flowbath:{b:[["pot",0,0,"Potentiometer","operator speed setting","x"],["ard",1,0,"Arduino UNO","control firmware","k"],["drv",2,0,"Motor shield","Trinamic driver","x"],["mot",3,0,"NEMA 23 stepper","drives the flow bath","x"]],
+ l:[["pot","ard",""],["ard","drv",""],["drv","mot",""]]},
+pcfh:{b:[["sa",0,0,"Sensor unit A","Peltier · frost mirror|optical detector","x"],["sb",0,1,"Sensor unit B","identical, own flow tube","x"],["cu",1,0,"Control unit","frost-point loop|PID tuned by me","x"],["rs",2,0,"Radiosonde","XDATA interface","x"],["cam",2,1,"Payload camera","Python flight programs","k"],["gnd",3,0,"Ground station","","x"],["camp",3,1,"Campaign data","Zurich · Arctic · Germany",""],["lab",1,2,"LabVIEW lab software","sequence and relay tests","k"],["bom",0,2,"BOM and assembly","build documentation","k"]],
+ l:[["sa","cu",""],["sb","cu",""],["cu","rs","XDATA"],["rs","gnd","radio"],["gnd","camp",""],["lab","cu","bench tests"]],
+ z:[["Balloon payload",0,0,2,1]]},
+hifo:{b:[["beh",0,0,"Behavioural setup","stimuli · sensors","x"],["mic",0,1,"Microscope","two- and three-photon","x"],["lv",1,0,"Real-time LabVIEW app","timing · triggering · control","k"],["cam",2,0,"High-speed camera","","x"],["per",2,1,"Hardware peripherals","","x"],["dat",3,0,"Recordings","aligned with the experiment",""]],
+ l:[["beh","lv",""],["mic","lv",""],["lv","cam","trigger"],["lv","per",""],["cam","dat",""]]},
+edbms:{b:[["drop",0,0,"Levitated droplets","electrodynamic balance","x"],["ms",0,1,"Mass spectrometer","chemical composition","x"],["cam",1,0,"Monochrome camera","improved lens system","k"],["pi",2,0,"Raspberry Pi","position and size","k"],["out",3,0,"Droplet record","size and position over time",""],["ctl",1,1,"Power and control unit","24 V · 19-inch rack","k"],["val",2,1,"Valves","and pressure switch","x"]],
+ l:[["drop","cam","imaging"],["drop","ms",""],["cam","pi",""],["pi","out",""],["ctl","val",""]]},
+sbox:{b:[["host",0,1,"Host","serial commands","x"],["psu",1,0,"Power supply","12 V and 5 V","k"],["mcu",1,1,"Arduino Micro","ATmega32u4 firmware","k"],["pcfh",2,0,"PCFH","","x"],["fans",2,1,"4 fans","PWM · tachometer","x"]],
+ l:[["psu","pcfh",""],["host","mcu","0–100 % · rpm"],["mcu","fans","PWM · tacho"]],z:[["Support box",1,0,1,1]]},
+wind:{b:[["us",0,0,"Ultrasonic wind sensor","","x"],["gps",0,1,"GPS","","x"],["pi",1,0,"Raspberry Pi 4","acquisition","k"],["loc",2,0,"Local access","",""],["rem",2,1,"Remote access","",""]],
+ l:[["us","pi",""],["gps","pi",""],["pi","loc",""],["pi","rem",""]],z:[["Weatherproof housing on the train roof",0,0,1,1]]},
+ha:{b:[["zig",0,0,"Zigbee devices","22 · sensors, switches, plugs","x"],["mh",0,1,"Matter and Hue","6 over Thread|21 on the Hue bridge","x"],["net",0,2,"Media and appliances","13 · speakers, TV|printers, vacuum, PC","x"],
+ ["z2m",1,0,"Zigbee2MQTT","MQTT broker","x"],["hub",1,1,"Home Assistant","48 integrations|1,405 entities","x"],["bkp",1,2,"Automatic backups","checked by the watchdog",""],["off",1,3,"Off-site storage","","x"],
+ ["aut",2,0,"Automations and scripts","78 + 39 · Jinja2 templates|helper sensors","k"],["wd",2,1,"Watchdogs","errors · offline devices|batteries · backups","k"],["ui",2,2,"Dashboards","3 · generated as code","k"],["gen",2,3,"Python generators","shared definitions|JSON · deploy script","k"],
+ ["act",3,0,"Lights, audio, TV","scenes · alarms|announcements",""],["msg",3,1,"Phone","push · daily check|weekly summary",""],["tab",3,2,"Wall tablet","self-healing kiosk",""]],
+ l:[["zig","z2m","Zigbee"],["z2m","hub","MQTT"],["mh","hub",""],["net","hub",""],["hub","bkp",""],["bkp","off",""],["hub","aut",""],["hub","wd",""],["hub","ui",""],["gen","ui","deploy"],["aut","act",""],["wd","msg",""],["ui","tab",""]],
+ z:[["Runs locally on the hub",1,0,2,2]]},
+dvor:{b:[["par",0,0,"Parameters","dimensions · fits · variants","k"],["gen",1,0,"Python generator","manifold3d · NumPy","k"],["test",1,1,"Test prints","magnet and spigot fits|fed back into the parameters",""],["parts",2,0,"Parts","dish · rings · antennas|shelter · van",""],["out",3,0,"Outputs","STL · multi-colour 3MF|CAD assembly",""]],
+ l:[["par","gen",""],["gen","test",""],["gen","parts",""],["parts","out",""]]},
+case:{b:[["par",0,0,"Parameters","clearances · spring|pre-load · engraving","k"],["cq",1,0,"CadQuery model","Python","k"],["feat",2,0,"Features","pocket · latch · spring|honeycomb back",""],["out",3,0,"STEP and print","PETG, no supports",""]],
+ l:[["par","cq",""],["cq","feat",""],["feat","out",""]]},
+ipa:{b:[["mot",0,0,"High-speed DC motor","rotor magnet","x"],["hs",1,0,"Hall sensor","",""],["amp",2,0,"Measurement amplifier","analogue front end|own PCB","k"],["out",3,0,"Phase signal","to the motor control",""]],
+ l:[["mot","hs",""],["hs","amp",""],["amp","out",""]]},
+flexfix:{b:[["fw",0,0,"Test firmware","modified and rebuilt","k"],["fix",1,0,"Test fixture","extended and rewired","x"],["ad",2,0,"Adapter PCB","new variant","k"],["dut",3,0,"Flex print under test","","x"],["led",1,1,"LED matrix PCB","status per test point","k"]],
+ l:[["fw","fix",""],["fix","ad",""],["ad","dut",""],["fix","led",""]]}
+};
+const bdSvg=(d,title,id)=>{const W=1000,P=20,G=80,BH=60,VG=38,TP=d.z?44:P;
+ const nc=Math.max(...d.b.map(b=>b[1]))+1,nr=Math.max(...d.b.map(b=>b[2]))+1,BW=(W-2*P-(nc-1)*G)/nc,H=TP+nr*BH+(nr-1)*VG+P+(d.z?6:0);
+ const X=c=>P+c*(BW+G),Y=r=>TP+r*(BH+VG),m={};d.b.forEach(b=>m[b[0]]=b);
+ let o=`<svg class="bd" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc("Block diagram: "+title)}"><defs><marker id="ah-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3a4045"/></marker></defs>`;
+ (d.z||[]).forEach(([t,c0,r0,c1,r1])=>{const x=X(c0)-12,y=Y(r0)-28,w=X(c1)+BW+12-x,h=Y(r1)+BH+10-y;o+=`<rect class="z" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/><text class="zt" x="${x+10}" y="${y+16}">${esc(t)}</text>`});
+ (d.l||[]).forEach(([a,b,t])=>{const A=m[a],B=m[b];let path,lx,ly;
+  if(A[1]===B[1]){const x=X(A[1])+BW/2,up=A[2]>B[2],y1=up?Y(A[2]):Y(A[2])+BH,y2=up?Y(B[2])+BH:Y(B[2]);path=`M${x} ${y1}V${y2}`;lx=x+8;ly=(y1+y2)/2+4;}
+  else{const fw=A[1]<B[1],sx=fw?X(A[1])+BW:X(A[1]),tx=fw?X(B[1]):X(B[1])+BW,sy=Y(A[2])+BH/2,ty=Y(B[2])+BH/2,mx=fw?sx+G/2:sx-G/2;
+   path=sy===ty?`M${sx} ${sy}H${tx}`:`M${sx} ${sy}H${mx}V${ty}H${tx}`;lx=sy===ty?(sx+tx)/2:mx;ly=ty-6;}
+  o+=`<path class="ln" d="${path}" marker-end="url(#ah-${id})"/>`;if(t)o+=`<text class="lt" x="${lx}" y="${ly}" text-anchor="${A[1]===B[1]?"start":"middle"}">${esc(t)}</text>`;});
+ d.b.forEach(([id,c,r,t,sub,k])=>{const x=X(c),y=Y(r),cx=x+BW/2,ls=sub?sub.split("|"):[],ty=y+(ls.length?(ls.length>1?20:24):35);
+  o+=`<g class="${k==="k"?"k":""}"><rect class="${k==="k"?"bk":k==="x"?"bx":"b"}" x="${x}" y="${y}" width="${BW}" height="${BH}" rx="8"/><text class="t" x="${cx}" y="${ty}" text-anchor="middle">${esc(t)}</text>${ls.map((l,i)=>`<text class="s" x="${cx}" y="${ty+17+i*14}" text-anchor="middle">${esc(l)}</text>`).join("")}</g>`;});
+ return o+"</svg>";};
+const bdFig=p=>BDS[p.id]?`<figure class="bdf"><div class="sc">${bdSvg(BDS[p.id],p.title,p.id)}</div><figcaption><b>Block diagram</b><span class="lg"><i class="k"></i>${p.id==="pcfh"?"my contribution":p.id==="robot"?"my design":p.id==="lab"?"my work":"built by me"}</span><span class="lg"><i class="o"></i>interfaces, data and outputs</span><span class="lg"><i class="x"></i>${p.id==="pcfh"?"probe hardware and partner components":p.id==="robot"?"bought hardware and open-source packages":"existing equipment and third-party parts"}</span>${BDS[p.id].z?`<span class="lg" style="color:#c2412d">dashed red: boundary</span>`:""}</figcaption></figure>`:"";
+const sheet=(p,i)=>`<section class="sheet band${i%2?" alt":""}" id="${esc(p.id)}"><div class="wrap"><div class="grid"><div class="pics">${p.pics.map(([src,cap])=>`<figure>${pic(src,cap,' loading="lazy"')}<figcaption>${esc(cap)}</figcaption></figure>`).join("")}<table>${p.spec.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table></div><div><p class="kind">${esc(p.kind)}</p><h2>${esc(p.title)}</h2>${badge(p)}<p class="kpi big"><b>${esc(p.kpi[0])}</b> ${esc(p.kpi[1])}</p><dl class="cao"><dt>Challenge</dt><dd>${esc(p.challenge)}</dd><dt>Approach</dt><dd>${esc(p.approach)}</dd><dt>${esc(p.outLabel||"Outcome")}</dt><dd>${esc(p.outcome)}</dd>${(p.more||[]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}${p.ops?`<dt>Operations</dt><dd>${esc(p.ops)}</dd>`:""}${p.rt?`<dt class="rtdt">Real-time</dt><dd>${esc(p.rt)}</dd>`:""}${p.sec?`<dt class="secdt">${esc(p.secLabel||(p.id==="centrifuge"?"Safety":"Security & audit"))}</dt><dd>${esc(p.sec)}</dd>`:""}</dl><ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div>${bdFig(p)}</div></section>`;
+const ctx=document.getElementById("t-ctx").innerHTML;
+document.getElementById("sheets").innerHTML=GROUPS.filter(([g])=>projects.some(p=>p.group===g)).map(([g,name,desc],n,a)=>`<section class="band chap" id="part-${g}"><div class="wrap"><p class="chapn">Part ${n+1} of ${a.length}</p><h2>${esc(name)}</h2><p>${esc(desc)}</p></div></section>${g==="pro"?ctx:""}${projects.filter(p=>p.group===g).map(sheet).join("")}`).join("");
+const all=[...new Set(projects.filter(p=>!p.planned).flatMap(p=>p.tags))];
+document.getElementById("stack").innerHTML=all.map(t=>`<li>${esc(t)}</li>`).join("");
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();}
+const lb=document.getElementById("lb"),zoom=i=>{const m=lb.firstElementChild;m.src=i.currentSrc||i.src;m.alt=i.alt;lb.showModal();};
+document.querySelectorAll(".pics figure img").forEach(i=>{i.tabIndex=0;i.setAttribute("role","button");i.title="Enlarge";});
+document.addEventListener("click",e=>{const i=e.target.closest(".pics figure img");if(i)zoom(i);else if(e.target.closest("#lb"))lb.close();});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".pics figure img")){e.preventDefault();zoom(e.target);}});
+}
+</script>
+</body>
+</html>
