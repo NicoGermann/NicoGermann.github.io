@@ -97,7 +97,11 @@ th{font-weight:600;width:36%;color:var(--mut)}
 @media(max-width:720px){.head,.grid{grid-template-columns:minmax(0,1fr)}.grid>.pics{display:contents}.grid>.pics>figure{order:2}.grid>.pics>figure:first-child{order:0}.grid>.pics>table{order:3}.grid>div:not(.pics){order:1}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.herocap{display:none}}
 @media(max-width:600px){.sk{grid-template-columns:minmax(0,1fr)}th{width:44%}table{font-size:14px}}
 @media(max-width:420px){.cards{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){.thumb>*{transition:transform .5s ease}.cards a:hover .thumb>*{transform:scale(1.04)}}
+@media(prefers-reduced-motion:no-preference){.thumb>*{transition:transform .5s ease}.cards a:hover .thumb>*{transform:scale(1.04)}
+.rv{opacity:0;transform:translateY(14px)}.rv.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
+.drw.go .dr{transition:stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1) var(--d,0s)}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){.cards a{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.cards a:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--g),0 12px 24px -14px rgba(0,70,60,.55)}}
+@media print{.rv{opacity:1!important;transform:none!important;transition:none!important}.drw .dr{stroke-dashoffset:0!important;transition:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 44px;margin-bottom:clamp(28px,4vw,48px)}
 .about p{margin:0;font-size:17px;max-width:60ch}
@@ -196,8 +200,8 @@ th{font-weight:600;width:36%;color:var(--mut)}
     <rect x="32" y="70" width="12" height="12" rx="2" fill="#00463c" stroke="#00463c"/><rect x="52" y="73" width="54" height="6" rx="2" fill="#9aa7a0"/><rect x="32" y="94" width="12" height="12" rx="2" fill="#fff" stroke="#9aa7a0"/><rect x="52" y="97" width="42" height="6" rx="2" fill="#9aa7a0"/><rect x="32" y="118" width="12" height="12" rx="2" fill="#00463c" stroke="#00463c"/><rect x="52" y="121" width="58" height="6" rx="2" fill="#9aa7a0"/><rect x="32" y="142" width="12" height="12" rx="2" fill="#fff" stroke="#9aa7a0"/><rect x="52" y="145" width="46" height="6" rx="2" fill="#9aa7a0"/><rect x="32" y="166" width="12" height="12" rx="2" fill="#fff" stroke="#9aa7a0"/><rect x="52" y="169" width="50" height="6" rx="2" fill="#9aa7a0"/>
     <rect x="32" y="222" width="86" height="22" rx="5" fill="#00463c"/><rect x="56" y="230" width="38" height="6" rx="2" fill="#e6f5c8"/>
     <g stroke="#dde3df"><line x1="146" y1="100" x2="368" y2="100"/><line x1="146" y1="136" x2="368" y2="136"/><line x1="146" y1="172" x2="368" y2="172"/><line x1="146" y1="208" x2="368" y2="208"/><line x1="146" y1="240" x2="368" y2="240"/></g>
-    <polyline fill="none" stroke="#00463c" stroke-width="2.2" points="146,120 160,112 170,124 182,116 196,126 208,110 220,92 230,84 240,104 252,120 266,116 280,124 294,112 306,122 320,118 334,102 346,96 356,116 368,114"/>
-    <polyline fill="none" stroke="#ff6f59" stroke-width="2.2" points="146,206 166,202 186,204 206,200 226,202 246,199 266,202 286,200 306,201 326,198 346,201 368,200"/>
+    <polyline class="dr" fill="none" stroke="#00463c" stroke-width="2.2" points="146,120 160,112 170,124 182,116 196,126 208,110 220,92 230,84 240,104 252,120 266,116 280,124 294,112 306,122 320,118 334,102 346,96 356,116 368,114"/>
+    <polyline class="dr" data-d=".3" fill="none" stroke="#ff6f59" stroke-width="2.2" points="146,206 166,202 186,204 206,200 226,202 246,199 266,202 286,200 306,201 326,198 346,201 368,200"/>
     <g font-family="Inter,sans-serif"><text x="34" y="43" fill="#fff" font-size="13" font-weight="600">RIMS Data Extractor</text>
     <text x="146" y="78" fill="#101418" font-size="12" font-weight="600">Temperature and humidity</text>
     <text x="200" y="282" font-size="12" fill="#4b5751" text-anchor="middle">climate data per ground station, offline</text></g>
@@ -362,7 +366,7 @@ th{font-weight:600;width:36%;color:var(--mut)}
     <path d="M138 150 H150 M174 150 H210" stroke="#101418" stroke-width="2"/>
     <path d="M210 115 L270 150 L210 185 Z" fill="#2f6f5e"/>
     <path d="M270 150 H300" stroke="#101418" stroke-width="2"/>
-    <path d="M300 170 h12 v-40 h12 v40 h12 v-40 h12 v40 h12" fill="none" stroke="#ff6f59" stroke-width="3"/>
+    <path class="dr" d="M300 170 h12 v-40 h12 v40 h12 v-40 h12 v40 h12" fill="none" stroke="#ff6f59" stroke-width="3"/>
     <g font-family="Inter,sans-serif" font-size="12" fill="#101418" text-anchor="middle"><text x="90" y="230">DC motor rotor</text><text x="162" y="195">Hall</text><text x="240" y="210">amplifier</text><text x="336" y="200">phase signal</text></g>
   </symbol>
   <symbol id="s-flex" viewBox="0 0 400 300">
@@ -472,7 +476,7 @@ th{font-weight:600;width:36%;color:var(--mut)}
     <path d="M292 150 l-8 11 l6 -3 l4 5 l5 -4z M340 134 l-9 12 l7 -4 l5 6 l6 -5z" fill="#fff"/>
     <path d="M18 196 H384" stroke="#9aa7a0" stroke-width="2"/>
     <g fill="none" stroke="#9aa7a0" stroke-width="1.5" stroke-dasharray="4 4"><path d="M72 190 V150"/><path d="M200 190 V150"/><path d="M324 190 V136"/></g>
-    <path d="M92 104 Q128 118 134 190" fill="none" stroke="#ff6f59" stroke-width="1.8" stroke-dasharray="5 4"/><circle cx="134" cy="196" r="4" fill="#ff6f59"/>
+    <path class="dr" d="M92 104 Q128 118 134 190" fill="none" stroke="#ff6f59" stroke-width="1.8" stroke-dasharray="5 4"/><circle cx="134" cy="196" r="4" fill="#ff6f59"/>
     <g fill="#fff" stroke="#00463c" stroke-width="2"><ellipse cx="72" cy="92" rx="18" ry="22"/><ellipse cx="200" cy="92" rx="18" ry="22"/><ellipse cx="324" cy="78" rx="18" ry="22"/></g>
     <g fill="#00463c"><path d="M68 113 h8 l-2 6 h-4z"/><path d="M196 113 h8 l-2 6 h-4z"/><path d="M320 99 h8 l-2 6 h-4z"/><circle cx="72" cy="196" r="4"/><circle cx="200" cy="196" r="4"/><circle cx="324" cy="196" r="4"/></g>
     <g stroke="#101418" stroke-width="1.3"><path d="M72 119 V134"/><path d="M200 119 V134"/><path d="M324 105 V120"/></g>
@@ -492,11 +496,11 @@ th{font-weight:600;width:36%;color:var(--mut)}
     <rect width="400" height="300" fill="#eef5f1"/>
     <path d="M18 226 H384" stroke="#9aa7a0" stroke-width="2"/>
     <rect x="252" y="221" width="132" height="10" rx="2" fill="#3a4045"/><g fill="#fff"><rect x="258" y="223" width="3" height="6"/><rect x="264" y="223" width="3" height="6"/><rect x="270" y="223" width="3" height="6"/><rect x="300" y="225" width="14" height="2"/><rect x="326" y="225" width="14" height="2"/><rect x="352" y="225" width="14" height="2"/></g>
-    <path d="M292 222 L40 94" stroke="#ff6f59" stroke-width="2" stroke-dasharray="7 6"/>
+    <path class="dr" d="M40 94 L292 222" stroke="#ff6f59" stroke-width="2" stroke-dasharray="7 6"/>
     <rect x="30" y="28" width="162" height="22" rx="11" fill="#e6f5c8" stroke="#2f6f5e" stroke-width="1.2"/>
     <g transform="translate(84 116) rotate(27) scale(-.5 .5) translate(-43 -9)"><path d="M0 9 Q5 1 18 0 H70 Q82 2 86 9 Q82 15 70 16 H12 Q3 15 0 9Z" fill="#2f6f5e"/><path d="M36 9 L56 34 H65 L52 9Z" fill="#5c8f7f"/><path d="M68 2 L80 -16 H87 L79 4Z" fill="#2f6f5e"/><g fill="#e6f5c8"><rect x="14" y="5" width="4" height="3" rx="1"/><rect x="22" y="5" width="4" height="3" rx="1"/><rect x="30" y="5" width="4" height="3" rx="1"/></g></g>
     <path d="M246 222 A46 46 0 0 1 251 201.100" fill="none" stroke="#c2412d" stroke-width="1.5"/>
-    <ellipse cx="312" cy="86" rx="62" ry="17" fill="none" stroke="#ff6f59" stroke-width="2" stroke-dasharray="7 6"/>
+    <path class="dr" data-d=".7" d="M250 86 A62 17 0 1 1 374 86 A62 17 0 1 1 250 86" fill="none" stroke="#ff6f59" stroke-width="2" stroke-dasharray="7 6"/>
     <ellipse cx="312" cy="88" rx="22" ry="5" fill="#dbe3df" stroke="#9aa7a0" stroke-width="1.2"/><path d="M298 92 v8 M312 93 v8 M326 92 v8" stroke="#3a4045" stroke-width="1.5"/><rect x="310.500" y="72" width="3" height="15" fill="#fff" stroke="#5c8f7f" stroke-width=".9"/><circle cx="312" cy="70" r="2.500" fill="#ff6f59"/>
     <g transform="translate(252 82) scale(.5)"><path d="M-30 -5 H30" stroke="#00463c" stroke-width="4" stroke-linecap="round"/><g fill="#5c8f7f"><ellipse cx="-30" cy="-10" rx="15" ry="3.500"/><ellipse cx="30" cy="-10" rx="15" ry="3.500"/></g><rect x="-15" y="-9" width="30" height="12" rx="5" fill="#00463c"/></g>
     <path d="M316 220 V166" stroke="#3a4045" stroke-width="3"/><g fill="#fff" stroke="#00463c" stroke-width="1.4"><rect x="308" y="170" width="16" height="7" rx="1.5"/><rect x="308" y="184" width="16" height="7" rx="1.5"/><rect x="308" y="198" width="16" height="7" rx="1.5"/></g>
@@ -928,7 +932,7 @@ tags:["Test equipment","Production documentation","Bill of materials","Thermal d
 spec:[["Contents","Camera module, LED light source, controller board, test chart"],["Documents","Bill of materials, drilling plan, wiring diagram, assembly sequence"],["LED","2.5 W at 5 V and 500 mA"],["Thermal check","62.7 °C measured, 70 °C allowed"],["Year","2016"]]}
 ];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pic=(p,alt,cls)=>p.startsWith("#")?`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(alt)}"><use href="${esc(p)}" width="400" height="300"/></svg>`:`<img src="${esc(p)}" alt="${esc(alt)}"${cls||""}>`;
+const pic=(p,alt,cls)=>p.startsWith("#")?`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(alt)}"><use href="${esc(p)}" width="400" height="300"/></svg>`:`<img src="${esc(p)}" alt="${esc(alt)}"${/^img\/(oge-|fieldsim)/.test(p)?' width="1600" height="1000"':""}${cls||""}>`;
 document.getElementById("count").textContent=projects.length;
 const GROUPS=[["pro","Air navigation, skyguide","Software, tools and drone measurements for the teams that keep radio navigation aids and airport weather sensors in service."],["geo","Geotechnical test instrumentation, ETH Zurich","Measurement and control electronics for soil and rock experiments, from the laboratory to an Alpine dam. I handled the electronics of these projects on my own, from design to deployment."],["research","Research instrumentation, ETH Zurich and University of Zurich","Instruments for atmospheric science and brain research, from weather balloon sondes to real-time camera control."],["own","Personal engineering","What I build in my own time: a robot in development, a self-hosted smart home platform and parametric 3D designs."],["app","Foundations, electronics apprenticeship","Where it started: analogue electronics, circuit boards and production test equipment at an electronics company serving medical technology."]];
 const card=p=>`<a href="#${esc(p.id)}"><div class="thumb">${pic((p.thumb||p.pics[0])[0],(p.thumb||p.pics[0])[1],' loading="lazy"')}</div><div class="t"><p class="kpi"><b>${esc(p.kpi[0])}</b> ${esc(p.kpi[1])}</p><h3>${esc(p.title)}</h3><p>${esc(p.short)}</p>${p.client?`<p class="for">for skyguide</p>`:p.org?`<p class="for">${esc(p.org.split(" · ")[0])}</p>`:""}</div></a>`;
@@ -1031,6 +1035,24 @@ const lb=document.getElementById("lb"),zoom=i=>{const m=lb.firstElementChild;m.s
 document.querySelectorAll(".pics figure img").forEach(i=>{i.tabIndex=0;i.setAttribute("role","button");i.title="Enlarge";});
 document.addEventListener("click",e=>{const i=e.target.closest(".pics figure img");if(i)zoom(i);else if(e.target.closest("#lb"))lb.close();});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".pics figure img")){e.preventDefault();zoom(e.target);}});
+// Motion is an extra: with "reduce motion" set, or without this block, the page is complete and static.
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
+const wait=new Map(),fire=el=>{const w=wait.get(el);if(w){wait.delete(el);io.unobserve(el);w.go();}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{const w=wait.get(e.target);if(w&&(e.boundingClientRect.bottom<0||(w.half?e.intersectionRatio>=.5:e.isIntersecting)))fire(e.target);}),{rootMargin:"0px 0px -6% 0px",threshold:[0,.5]});
+const hold=(el,go,half)=>{wait.set(el,{go,half});io.observe(el);};
+// selected lines in four schematics draw once when their figure is half in view
+document.querySelectorAll(".pics figure svg>use").forEach(u=>{const sym=document.querySelector(u.getAttribute("href"));if(!sym||!sym.querySelector(".dr")||sym.querySelector("[id]"))return;
+const svg=u.parentNode;svg.innerHTML=sym.innerHTML;const parts=[...svg.querySelectorAll(".dr")];
+try{parts.forEach(el=>{const L=el.getTotalLength();let da=(el.getAttribute("stroke-dasharray")||"").split(/[\s,]+/).filter(Boolean).map(Number),off=L+1;
+if(da.length){if(da.length%2)da=da.concat(da);const unit=da.reduce((a,b)=>a+b,0),gap=da[da.length-1],n=Math.ceil((L+gap)/unit),pat=Array.from({length:n},()=>da).flat();pat[pat.length-1]+=Math.ceil(L)+2;off=n*unit-gap;el.style.strokeDasharray=pat.join(" ");}
+else el.style.strokeDasharray=off+" "+off;
+el.style.strokeDashoffset=off;if(el.dataset.d)el.style.setProperty("--d",el.dataset.d+"s");});}catch(e){parts.forEach(el=>{el.style.strokeDasharray=el.style.strokeDashoffset="";});return;}
+svg.classList.add("drw");hold(svg,()=>{svg.classList.add("go");parts.forEach(el=>{el.style.strokeDashoffset=0;});},true);});
+// sections below the first screen fade in once
+document.querySelectorAll(".sheet>.wrap,.chap>.wrap,.ctx>.wrap,.skills>.wrap,#cards .grp,#cards .grpd,#cards .cards").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add("rv");hold(el,()=>el.classList.add("in"));}});
+// safety net for jumps that skip past a section without ever showing it
+let tick=0;addEventListener("scroll",()=>{if(tick||!wait.size)return;tick=requestAnimationFrame(()=>{tick=0;wait.forEach((w,el)=>{const r=el.getBoundingClientRect();if(r.bottom<0||(w.half?r.top+r.height/2<innerHeight&&r.bottom-r.height/2>0:r.top<innerHeight*.94))fire(el);});});},{passive:true});
+}
 }
 </script>
 </body>
